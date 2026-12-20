@@ -220,10 +220,16 @@ body {
       return;
     }
 
+    let titles = {};
+    try {
+      const idx = await fetch("/intel/articles.json").then(r => r.json());
+      idx.forEach(a => { titles[a.href] = a.title; });
+    } catch (_) {}
+
     savedEl.innerHTML = data.map(row => `
       <li class="flex items-center justify-between gap-3">
         <a class="text-emerald-300 hover:text-emerald-200 underline"
-           href="${esc(row.article_slug)}">${esc(row.article_slug)}</a>
+           href="/${esc(row.article_slug)}">${esc(titles[row.article_slug] || row.article_slug)}</a>
         <button class="remove-article text-xs text-red-300 hover:text-red-200"
                 data-slug="${esc(row.article_slug)}">
           Remove
