@@ -7,7 +7,7 @@
    `draft: true` to hold it back.
 2. Body is Markdown: `##` headings, lists, tables, `>` pull quotes,
    and callout boxes: `:::takeaways Title` / `:::watch Title` / `:::note Title` ... `:::`.
-3. Run `npm run articles`. It writes `intel/<slug>.html`, the hero graphic, the Market Intel
+3. Run `npm run articles`, then `npm run og` (renders the 1200x630 share images into `intel/og/`). The first command writes `intel/<slug>.html`, the hero graphic, the Market Intel
    and homepage lists, `feed.xml` and `sitemap.xml`.
 4. Commit and push to `main`; Vercel deploys in about 30 seconds.
 

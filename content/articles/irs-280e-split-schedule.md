@@ -8,6 +8,16 @@ author: Weed Equity Research
 dek: The same day a DEA judge said no on adult-use, the IRS quietly released its long-awaited 280E guidance. Medical-only operators get a full year of relief. Everyone selling both medical and adult-use has until January 31 to split their business in two, or they get nothing.
 hero_stat: Jan 31
 hero_stat_label: Deadline to split off a Schedule III business
+hero_image: /intel/media/irs/hero.jpg
+hero_image_alt: Two dispensary storefronts side by side on a rainy street at night, one lit green with a medical cross, one lit violet
+seo_title: IRS Notice 2027-6 Explained: Who Escapes 280E Under the Split Marijuana Schedule
+description: IRS Notice 2027-6 gives medical-only cannabis operators a full year of 280E relief. Mixed medical and adult-use businesses must split by January 31, 2027 or get nothing. What it means for MSO stocks.
+keywords: 280E, IRS Notice 2027-6, Schedule III, cannabis taxes, medical marijuana, MSO stocks, DEA registration
+faq:
+  - What does IRS Notice 2027-6 do? | It explains how Section 280E applies now that state-licensed medical marijuana is in Schedule III. Medical-only businesses can treat their whole 2026 tax year as outside 280E. Mixed medical and adult-use businesses stay fully subject to 280E unless they set up a separate Schedule III business in time.
+  - What is the January 31, 2027 deadline? | It is the latest date (or the end of the tax year, if later) by which a mixed operator must take steps to establish a separate Schedule III trade or business to get relief for 2026.
+  - Does the notice give relief for years before 2026? | No. Section 4.02 says earlier tax years, including those under audit, in Appeals or in litigation, are not affected.
+  - Do medical operators need DEA registration to qualify? | The notice describes the covered licenses as ones held by an entity that has completed DEA registration, which suggests registration is required. That point is likely to come up in public comments due March 1, 2027.
 hero_alt: Timeline of the 280E transition, from the April 2026 rescheduling order to the January 31, 2027 separation deadline
 chart_title: The 280E transition, by date
 timeline:
@@ -38,6 +48,10 @@ Section 280E of the tax code denies all deductions and credits to any business t
 
 When the Justice Department moved state-licensed medical marijuana to Schedule III on April 28, 2026, the obvious question was how the IRS would handle it. Treasury said in April that guidance was coming. By early December, as WeedPress reported, none had appeared. Then on December 18 the IRS released Notice 2027-6. It's short, and it settles more than most people expected.
 
+:::chart
+caption: The 280E transition, by date.
+:::
+
 ## The three answers that matter
 
 ### 1. 2026 counts as a full year
@@ -53,6 +67,11 @@ This is the core of the notice. If a single trade or business includes both auth
 That follows the Tax Court's long-standing approach. In the 2018 *Harborside* decision, which a federal appeals court upheld in 2021, the court held that 280E reaches an entire trade or business if any part of it is trafficking.
 
 ### 3. The escape hatch: split by January 31
+
+:::figure cartoon /intel/media/irs/cartoon.jpg
+alt: Editorial cartoon: two accountants saw a small dispensary building in half while a top-hatted tax man watches a calendar and a stopwatch
+caption: Six weeks to cut one business into two, with the taxman holding the stopwatch.
+:::
 
 A mixed operator can still get relief. To do it, it has to take steps that establish a **separate** Schedule III trade or business on or before the later of two dates: the last day of its Transition Year, or **January 31, 2027**. If it does that, keeps the separate business going, and follows the allocation rules, it can treat the new business as having existed since the start of 2026.
 
@@ -76,6 +95,12 @@ Whether two operations count as "separate" depends on the facts. The notice poin
 
 **The winners:** businesses in medical-only states. Florida stands out, since its adult-use amendment failed in 2024 and the market is still medical-only. Operators concentrated there, such as Trulieve, have the cleanest route to a full year of relief, provided their DEA registration is complete.
 
+:::meme /intel/media/irs/meme.jpg
+top: "JUST ALLOCATE IT TRANSACTION BY TRANSACTION"
+bottom: THE CFO ON JANUARY 30TH
+alt: A man buried up to his neck in a mountain of paper receipts holds up a calculator
+:::
+
 **The ones racing a deadline:** multi-state operators running mixed stores in states like Illinois, New Jersey and Maryland. They have about six weeks to restructure in a way that would survive an IRS challenge on the *Tobin* factors. Six weeks is a short time to separate management, books and facilities.
 
 **The ones who gain nothing:** adult-use-only businesses. They are exactly where they were before April. And after Friday's DEA ruling, there's no fast path to changing that.
@@ -85,6 +110,11 @@ Whether two operations count as "separate" depends on the facts. The notice poin
 The DEA rule itself describes the Schedule III category in terms of marijuana "subject to a state-issued license" for medical use. The IRS notice goes further. It describes those licenses as ones "held by an entity that has completed the federal Drug Enforcement Administration (DEA) registration process." Foley Hoag reads that as a condition the scheduling language doesn't contain. Before the notice came out, Maryland's cannabis regulator told businesses the tax benefit was expected to apply whether or not they pursued DEA registration. The notice appears to say otherwise.
 
 That matters because, as WeedPress has reported, the DEA's public list of medical marijuana "timely applicants" is a list of pending applications, not finished registrations. Foley Hoag also writes that, based on recent DEA show-cause orders, it "does not appear" the DEA is currently willing to register businesses in states that allow both medical and adult-use. If that holds, dual-market operators could split their businesses on paper and still fall short on registration.
+
+There are signs of movement. The Justice Department has said the DEA registered more than 900 dispensaries across seven states, including Florida, according to Marijuana Moment. That is a good sign for medical-only markets. It says nothing yet about dual-market states.
+
+:::signup The 280E fight moves fast. Get it every Monday.
+:::
 
 Watch for clarifying guidance, or for the issue to come up in the comments due **March 1, 2027** (docket IRS-2026-0760).
 

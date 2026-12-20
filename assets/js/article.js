@@ -70,7 +70,7 @@
   const bar = document.getElementById("progress");
   const body = document.querySelector(".article-content");
   const tocLinks = [...document.querySelectorAll(".toc a")];
-  const heads = tocLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
   function onScroll() {
     if (bar && body) {
       const r = body.getBoundingClientRect();
@@ -84,4 +84,39 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   init();
+})();
+
+// ---- full-bleed bands + parallax
+(function () {
+  const bleeds = [...document.querySelectorAll(".bleed")];
+  function sizeBleeds() {
+    const vw = document.documentElement.clientWidth;
+    bleeds.forEach((el) => {
+      el.style.marginLeft = "0"; el.style.width = "auto";
+      const left = el.getBoundingClientRect().left;
+      el.style.marginLeft = -left + "px"; el.style.width = vw + "px";
+    });
+  }
+  sizeBleeds();
+  window.addEventListener("resize", sizeBleeds);
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = [...document.querySelectorAll("[data-parallax]")].map((el) => ({
+    el, media: el.querySelector(".art-hero-media, .fig-full-media"), hero: el.classList.contains("art-hero"),
+  })).filter((x) => x.media);
+  if (reduce || !items.length) return;
+  let ticking = false;
+  function frame() {
+    const vh = window.innerHeight;
+    items.forEach(({ el, media, hero }) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      if (hero) { media.style.transform = `translate3d(0, ${(-r.top * 0.35).toFixed(1)}px, 0) scale(1.06)`; return; }
+      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1..1
+      media.style.transform = `translate3d(0, ${(p * r.height * 0.12).toFixed(1)}px, 0)`;
+    });
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
 })();

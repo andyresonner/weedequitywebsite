@@ -4,20 +4,67 @@
     "href": "intel/irs-280e-split-schedule.html",
     "category": "Regulation",
     "date": "2026-12-20",
-    "dek": "The same day a DEA judge said no on adult-use, the IRS quietly released its long-awaited 280E guidance. Medical-only operators get a full year of relief. Everyone selling both medical and adult-use has until January 31 to split their business in two, or they get nothing."
+    "dek": "The same day a DEA judge said no on adult-use, the IRS quietly released its long-awaited 280E guidance. Medical-only operators get a full year of relief. Everyone selling both medical and adult-use has until January 31 to split their business in two, or they get nothing.",
+    "slug": "irs-280e-split-schedule",
+    "kicker": "Tax · Notice 2027-6",
+    "image": "/intel/media/irs/hero.jpg",
+    "hero_stat": "Jan 31",
+    "hero_stat_label": "Deadline to split off a Schedule III business"
+  },
+  {
+    "title": "The Hemp Reset: Washington Just Pushed Millions of THC Buyers Toward Dispensaries",
+    "href": "intel/hemp-thc-ban-dispensary-tailwind.html",
+    "category": "Market Analysis",
+    "date": "2026-12-20",
+    "dek": "Since December 11, a hemp product with more than 0.4 milligrams of THC per container is federal marijuana. The gas-station gummy business is being shut down, and licensed operators are the obvious place for those customers to go. Ohio offers an early read on what happens next. Here's what changed, who loses, and why the windfall is smaller than the bulls say.",
+    "slug": "hemp-thc-ban-dispensary-tailwind",
+    "kicker": "Hemp · The 0.4 mg Rule",
+    "image": "/intel/media/hemp/hero.jpg",
+    "hero_stat": "0.4 mg",
+    "hero_stat_label": "Total THC allowed per container since Dec 11"
+  },
+  {
+    "title": "Cannabis Stocks in 2026: The Year Wall Street Got Rescheduling and Lost Money Anyway",
+    "href": "intel/cannabis-stocks-2026-year-in-review.html",
+    "category": "Market Analysis",
+    "date": "2026-12-20",
+    "dek": "Medical marijuana finally left Schedule I. The IRS cut a real tax break. Trulieve listed on the NYSE. MSOS still fell about 44%. Here's the 2026 scorecard, the 12 moments that moved the stocks, and what the year taught us about trading cannabis on federal headlines.",
+    "slug": "cannabis-stocks-2026-year-in-review",
+    "kicker": "Year in Review · 2026",
+    "image": "/intel/media/review/hero.jpg",
+    "hero_stat": "-43.6%",
+    "hero_stat_label": "MSOS in 2026, through Dec 18"
+  },
+  {
+    "title": "The 2027 Legalization Map: Which States Are Next, Ranked by the Odds",
+    "href": "intel/2027-marijuana-legalization-map.html",
+    "category": "Regulation",
+    "date": "2026-12-20",
+    "dek": "Washington just said no on adult-use. The next big wins for cannabis stocks will come from the states, and the November election redrew the map. Virginia opens stores in July. Pennsylvania and Wisconsin now have Democratic trifectas. Texas has a Democratic governor-elect. Here's our ranking of every state in play, with the odds and the operators that would benefit.",
+    "slug": "2027-marijuana-legalization-map",
+    "kicker": "States · The 2027 Map",
+    "image": "/intel/media/map/hero.jpg",
+    "hero_stat": "Jul 1",
+    "hero_stat_label": "Virginia adult-use retail sales begin"
   },
   {
     "title": "The DEA Judge Said No. Here's What Happens Next for Cannabis Stocks",
     "href": "intel/dea-judge-rejects-rescheduling.html",
     "category": "Regulation",
     "date": "2026-12-19",
-    "dek": "A DEA judge recommended that adult-use marijuana stay in Schedule I, and MSOS lost a quarter of its value in one session. The ruling isn't final. Here's what it does, what it doesn't touch, and the dates that matter now."
+    "dek": "A DEA judge recommended that adult-use marijuana stay in Schedule I, and MSOS lost a quarter of its value in one session. The ruling isn't final. Here's what it does, what it doesn't touch, and the dates that matter now.",
+    "slug": "dea-judge-rejects-rescheduling",
+    "kicker": "Rescheduling · Developing",
+    "image": "/intel/media/dea/hero.jpg",
+    "hero_stat": "-25%",
+    "hero_stat_label": "MSOS on Friday, Dec 18"
   },
   {
     "title": "Archive: Florida's Adult-Use Market, a $6B Ticking Clock",
     "href": "article-florida.html",
     "category": "Markets",
     "date": "2025-06-07",
-    "dek": "Our pre-vote look at Florida's MSO landscape. Amendment 3 fell short of the 60% threshold in November 2024; kept for the record."
+    "dek": "Our pre-vote look at Florida's MSO landscape. Amendment 3 fell short of the 60% threshold in November 2024; kept for the record.",
+    "image": "/images/intel-article-1.jpg"
   }
 ]

@@ -93,3 +93,79 @@ body { background-color: var(--bg-dark); color: var(--text-main); font-family: '
   background: #111827; border: 1px solid rgba(52,211,153,.5); color: #D1FAE5; padding: .7rem 1.1rem; border-radius: .6rem;
   font-size: .9rem; font-weight: 600; transition: all .2s ease; z-index: 70; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== Image hero ===== */
+.art-hero-img { position: relative; overflow: hidden; min-height: 78vh; display: flex; align-items: flex-end; background: #05080f; }
+.art-hero-media { position: absolute; inset: -8% 0 0 0; will-change: transform; }
+.art-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.art-hero-shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,8,15,.15) 0%, rgba(5,8,15,.35) 40%, rgba(5,8,15,.92) 80%, #0B1220 100%),
+              linear-gradient(90deg, rgba(5,8,15,.75) 0%, rgba(5,8,15,0) 70%); }
+.art-hero-img h1 { text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+.art-hero-img > .relative { width: 100%; }
+
+/* ===== Figures ===== */
+.fig { margin: 2.25rem 0; }
+.fig img { width: 100%; display: block; border-radius: .9rem; }
+.fig figcaption { margin-top: .7rem; font-size: .85rem; line-height: 1.5; color: #9CA3AF; }
+.fig .credit { color: #6B7280; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; margin-left: .35rem; }
+.fig-side { float: right; width: 44%; margin: .4rem 0 1.25rem 1.75rem; }
+.fig-side img { border: 1px solid var(--border-color); }
+.fig-wide { margin-left: -2rem; margin-right: -2rem; }
+.fig-wide img { border: 1px solid var(--border-color); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.fig-data img { border-radius: .75rem; }
+.fig-cartoon { float: right; width: 48%; margin: .4rem 0 1.25rem 1.75rem; background: #F4EBDD; padding: .8rem .8rem 1rem; border-radius: .4rem;
+  transform: rotate(1.2deg); box-shadow: 0 20px 40px -12px rgba(0,0,0,.6); position: relative; }
+.fig-cartoon img { border-radius: .15rem; }
+.fig-cartoon figcaption { color: #2b2b2b; font-family: 'Caveat', cursive; font-size: 1.35rem; line-height: 1.2; text-align: center; margin-top: .6rem; }
+.fig-cartoon .credit { display: block; font-family: 'Inter', sans-serif; color: #7a6e5d; font-size: .62rem; margin: .3rem 0 0; }
+.fig-tag { position: absolute; top: -.7rem; left: 1rem; background: #8B5CF6; color: #fff; font-size: .62rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase; padding: .25rem .55rem; border-radius: .25rem; }
+.fig-meme { max-width: 30rem; margin-left: auto; margin-right: auto; }
+.meme { position: relative; border-radius: .9rem; overflow: hidden; border: 1px solid var(--border-color); }
+.meme img { border-radius: 0; }
+.meme-t, .meme-b { position: absolute; left: 4%; right: 4%; text-align: center; font-family: 'Anton', Impact, sans-serif; text-transform: uppercase;
+  color: #fff; font-size: clamp(1.3rem, 4.4vw, 2.1rem); line-height: 1.08; letter-spacing: .01em;
+  -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-shadow: 0 2px 0 #000; }
+.meme-t { top: 3.5%; } .meme-b { bottom: 4%; }
+.fig-meme figcaption { text-align: center; }
+.article-content h2, .article-content .box, .article-content .table-wrap, .signup, .fig-wide, .fig-full, .sources, .faq { clear: both; }
+
+/* full-bleed parallax band */
+.fig-full { position: relative; height: 72vh; min-height: 420px; overflow: hidden; margin: 3.5rem 0; z-index: 20; background: #05080f; }
+.fig-full-media { position: absolute; inset: -15% 0; will-change: transform; }
+.fig-full-media img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.fig-full::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,41,55,1) 0%, rgba(5,8,15,0) 18%, rgba(5,8,15,0) 60%, rgba(5,8,15,.85) 100%); pointer-events: none; }
+.fig-full-quote { position: absolute; z-index: 2; left: 0; right: 0; bottom: 3.5rem; max-width: 56rem; margin: 0 auto; padding: 0 1.5rem; border: 0 !important; }
+.fig-full-quote p { font-family: 'Playfair Display', serif !important; font-size: clamp(1.6rem, 3.6vw, 2.8rem) !important; line-height: 1.2 !important; color: #fff !important; text-shadow: 0 3px 24px rgba(0,0,0,.8); }
+.fig-full figcaption { position: absolute; z-index: 2; right: 1.5rem; bottom: 1rem; color: rgba(255,255,255,.6); font-size: .72rem; }
+
+@media (max-width: 767px) {
+  .fig-side, .fig-cartoon { float: none; width: 100%; margin: 2rem 0; }
+  .fig-cartoon { transform: none; }
+  .fig-wide { margin-left: 0; margin-right: 0; }
+  .fig-full { height: 56vh; }
+  .art-hero-img { min-height: 88vh; }
+}
+
+/* ===== Newsletter ===== */
+.signup { margin: 3rem 0; padding: 2rem; border-radius: 1rem; position: relative; overflow: hidden;
+  background: radial-gradient(500px 220px at 100% 0%, rgba(139,92,246,.25), transparent 70%), radial-gradient(500px 220px at 0% 100%, rgba(52,211,153,.18), transparent 70%), #0B1220;
+  border: 1px solid rgba(52,211,153,.35); }
+.signup-kicker { font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-green); }
+.signup h3 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 900; margin: .4rem 0 .5rem; color: #fff; line-height: 1.15; }
+.signup p { font-size: 1rem !important; color: #C3C8D1 !important; margin: 0 0 1rem !important; line-height: 1.6 !important; }
+.signup-form { display: flex; gap: .6rem; flex-wrap: wrap; }
+.signup-form input { flex: 1 1 14rem; padding: .85rem 1rem; border-radius: .55rem; background: #111827; border: 1px solid #374151; color: #fff; font-size: 1rem; }
+.signup-form input:focus { outline: none; border-color: var(--accent-green); box-shadow: 0 0 0 3px rgba(52,211,153,.25); }
+.signup-form button { padding: .85rem 1.5rem; border-radius: .55rem; background: var(--accent-green); color: #000; font-weight: 800; }
+.signup-form button:hover { background: #10B981; }
+.signup-form button[disabled] { opacity: .6; }
+.signup-msg { min-height: 1.2em; margin-top: .75rem !important; font-weight: 600; }
+.signup-msg.ok { color: #6EE7B7 !important; } .signup-msg.err { color: #FCA5A5 !important; }
+.signup.done .signup-form { display: none; }
+
+/* ===== FAQ ===== */
+.faq details { border: 1px solid var(--border-color); border-radius: .7rem; padding: .9rem 1.1rem; margin-bottom: .7rem; background: #111827; }
+.faq summary { cursor: pointer; font-weight: 700; color: #F9FAFB; font-size: 1.05rem; }
+.faq details p { margin: .7rem 0 0 !important; font-size: 1rem !important; }

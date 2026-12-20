@@ -1,0 +1,70 @@
+[
+ {
+  "id": "dea-cartoon",
+  "prompt": "Generate an image, 1:1 square. Hand-drawn editorial political cartoon in the classic newspaper op-ed tradition: confident black ink linework, cross-hatching, loose watercolor wash on cream paper, limited palette of black ink with sage green and violet accents, expressive exaggerated caricature of generic fictional characters (no real or recognizable people). A cannabis leaf character in an old-fashioned black-and-white striped prisoner uniform grips the bars of a jail cell, looking out in disbelief, while a second, nearly identical cannabis leaf character wearing a doctor's white coat and stethoscope strolls out through the open cell door, whistling. A stern, bored government bureaucrat in a grey suit sits at a desk beside the cell holding a giant rubber stamp. Absolutely no text, no words, no letters, no labels, no speech bubbles, no signature."
+ },
+ {
+  "id": "dea-meme",
+  "prompt": "Generate an image, 4:3 landscape. Funny candid reaction-photo in the style of a viral internet meme image, photorealistic, bright natural lighting, slightly absurd and highly expressive. A sweaty office worker in a wrinkled dress shirt sits frozen at a cluttered home trading desk with six monitors all showing huge plunging red candlestick charts, mouth wide open, slowly lowering a slice of pizza, a small potted cannabis plant on the desk. Leave clean, uncluttered space at the top and bottom of the frame for caption text. The person is a fictional, ordinary-looking individual, not a celebrity. No text, no letters, no logos, no watermarks."
+ },
+ {
+  "id": "dea-band",
+  "prompt": "Generate an image, 16:9 widescreen landscape. Cinematic editorial photograph for a premium financial news site. A wall of dozens of trading screens in a dark trading floor, every screen glowing with plunging red charts, reflected on a polished black floor, a single empty office chair spinning in front of them, wide composition. Lighting: deep emerald-green and electric violet tones, atmospheric haze, dramatic shadows, film grain, shallow depth of field, magazine-cover quality. No text, no letters, no numbers, no logos, no watermarks."
+ },
+ {
+  "id": "irs-hero",
+  "prompt": "Generate an image, 16:9 widescreen landscape. Cinematic editorial photograph for a premium financial news site. A cannabis dispensary storefront on a rainy city street at night, split exactly down the middle by a thin glowing seam of light: the left half is a bright, clinical white medical pharmacy with a glowing green cross, the right half is a moody adult-use boutique lit by violet neon. Wet pavement reflections. Keep the lower third darker and calmer. Lighting: deep emerald-green and electric violet tones, atmospheric haze, dramatic shadows, film grain, shallow depth of field, magazine-cover quality. No text, no letters, no numbers, no logos, no watermarks."
+ },
+ {
+  "id": "irs-cartoon",
+  "prompt": "Generate an image, 1:1 square. Hand-drawn editorial political cartoon in the classic newspaper op-ed tradition: confident black ink linework, cross-hatching, loose watercolor wash on cream paper, limited palette of black ink with sage green and violet accents, expressive exaggerated caricature of generic fictional characters (no real or recognizable people). Two tired accountants in green eyeshades and sleeve garters saw a small cannabis dispensary building in half with a giant two-person crosscut saw, sawdust flying, while the nervous shop owner bites his nails, and a smug tax collector in a top hat holds up an enormous wall calendar and a stopwatch. Absolutely no text, no words, no letters, no labels, no speech bubbles, no signature."
+ },
+ {
+  "id": "irs-meme",
+  "prompt": "Generate an image, 4:3 landscape. Funny candid reaction-photo in the style of a viral internet meme image, photorealistic, bright natural lighting, slightly absurd and highly expressive. An exhausted accountant at 2 a.m. buried up to his neck in an avalanche of paper receipts, binders and file boxes in a small office, holding a tiny calculator above the pile, eyes wide, a desk lamp glowing, wall clock showing two o'clock. Leave clean, uncluttered space at the top and bottom of the frame for caption text. The person is a fictional, ordinary-looking individual, not a celebrity. No text, no letters, no logos, no watermarks."
+ },
+ {
+  "id": "hemp-hero",
+  "prompt": "Generate an image, 16:9 widescreen landscape. Cinematic editorial photograph for a premium financial news site. Inside a gas station convenience store at night, a long glass refrigerator aisle of colorful canned cannabis seltzers and gummy bags being cleared out: half the shelves already empty, cans toppling into a shopping cart, fluorescent and green neon glow, rain outside the windows. Keep the lower third darker and calmer. Lighting: deep emerald-green and electric violet tones, atmospheric haze, dramatic shadows, film grain, shallow depth of field, magazine-cover quality. No text, no letters, no numbers, no logos, no watermarks."
+ },
+ {
+  "id": "hemp-cartoon",
+  "prompt": "Generate an image, 1:1 square. Hand-drawn editorial political cartoon in the classic newspaper op-ed tradition: confident black ink linework, cross-hatching, loose watercolor wash on cream paper, limited palette of black ink with sage green and violet accents, expressive exaggerated caricature of generic fictional characters (no real or recognizable people). A giant government hand in a suit sleeve sweeps colorful soda cans and gummy bags off a gas station shelf into a trash can, while across the street a cheerful licensed cannabis shop owner in an apron holds the door wide open, and a line of customers walks over from the gas station to the shop. Absolutely no text, no words, no letters, no labels, no speech bubbles, no signature."
+ },
+ {
+  "id": "hemp-meme",
+  "prompt": "Generate an image, 4:3 landscape. Funny candid reaction-photo in the style of a viral internet meme image, photorealistic, bright natural lighting, slightly absurd and highly expressive. A smug middle-aged shop owner in a cozy cardigan leans in the doorway of a tidy boutique, slowly sipping tea from a mug and smirking while watching, across the street, a gas station's glowing sign flicker and switch off. Leave clean, uncluttered space at the top and bottom of the frame for caption text. The person is a fictional, ordinary-looking individual, not a celebrity. No text, no letters, no logos, no watermarks."
+ },
+ {
+  "id": "hemp-band",
+  "prompt": "Generate an image, 16:9 widescreen landscape. Cinematic editorial photograph for a premium financial news site. Aerial drone view at blue hour of a vast licensed cannabis greenhouse complex glowing from within, rows of illuminated glass roofs stretching to the horizon, security fences, mist rolling across fields. Lighting: deep emerald-green and electric violet tones, atmospheric haze, dramatic shadows, film grain, shallow depth of field, magazine-cover quality. No text, no letters, no numbers, no logos, no watermarks."
+ },
+ {
+  "id": "rev-hero",
+  "prompt": "Generate an image, 16:9 widescreen landscape. Cinematic editorial photograph for a premium financial news site. A towering wooden rollercoaster whose track traces the exact shape of a stock chart: a long hopeful climb, a peak, then a sudden near-vertical plunge that disappears into fog. A single empty green coaster car sits at the very top of the peak. Violet dawn sky, dramatic clouds. Keep the lower third darker and calmer. Lighting: deep emerald-green and electric violet tones, atmospheric haze, dramatic shadows, film grain, shallow depth of field, magazine-cover quality. No text, no letters, no numbers, no logos, no watermarks."
+ },
+ {
+  "id": "rev-cartoon",
+  "prompt": "Generate an image, 1:1 square. Hand-drawn editorial political cartoon in the classic newspaper op-ed tradition: confident black ink linework, cross-hatching, loose watercolor wash on cream paper, limited palette of black ink with sage green and violet accents, expressive exaggerated caricature of generic fictional characters (no real or recognizable people). On Christmas morning, an eager cannabis leaf character in pajamas tears open an enormous gift box under a tree, only to find inside a much smaller box, and inside that an even tinier box containing a single little medical pill bottle, his face falling in comic disappointment while a smiling government official in a Santa hat watches. Absolutely no text, no words, no letters, no labels, no speech bubbles, no signature."
+ },
+ {
+  "id": "rev-meme",
+  "prompt": "Generate an image, 4:3 landscape. Funny candid reaction-photo in the style of a viral internet meme image, photorealistic, bright natural lighting, slightly absurd and highly expressive. A dusty human skeleton sits in an office chair in front of a cobweb-covered computer monitor showing a flat stock chart, one bony hand still on the mouse, a fossilized coffee mug beside it, a 'waiting' pose, harmless and comedic rather than scary. Leave clean, uncluttered space at the top and bottom of the frame for caption text. The person is a fictional, ordinary-looking individual, not a celebrity. No text, no letters, no logos, no watermarks."
+ },
+ {
+  "id": "map-hero",
+  "prompt": "Generate an image, 16:9 widescreen landscape. Cinematic editorial photograph for a premium financial news site. A dark tabletop war-room: an antique relief map of the eastern United States without any labels or text, a few individual states glowing emerald green from within, brass chess pieces and small green flags placed on it, a single overhead lamp, violet rim light, strategic and suspenseful. Keep the lower third darker and calmer. Lighting: deep emerald-green and electric violet tones, atmospheric haze, dramatic shadows, film grain, shallow depth of field, magazine-cover quality. No text, no letters, no numbers, no logos, no watermarks."
+ },
+ {
+  "id": "map-cartoon",
+  "prompt": "Generate an image, 1:1 square. Hand-drawn editorial political cartoon in the classic newspaper op-ed tradition: confident black ink linework, cross-hatching, loose watercolor wash on cream paper, limited palette of black ink with sage green and violet accents, expressive exaggerated caricature of generic fictional characters (no real or recognizable people). A row of nervous, sweating politicians in suits and swim caps stand hesitating at the end of a high diving board above a swimming pool, while below, a relaxed cannabis leaf character floats happily on an inflatable ring holding a cold drink, waving them in. Absolutely no text, no words, no letters, no labels, no speech bubbles, no signature."
+ },
+ {
+  "id": "map-meme",
+  "prompt": "Generate an image, 4:3 landscape. Funny candid reaction-photo in the style of a viral internet meme image, photorealistic, bright natural lighting, slightly absurd and highly expressive. A golden retriever dog spinning in circles chasing its own tail in the middle of a grand marble state capitol rotunda, while a few legislators in suits stand around watching with folders, blurred motion. Leave clean, uncluttered space at the top and bottom of the frame for caption text. The person is a fictional, ordinary-looking individual, not a celebrity. No text, no letters, no logos, no watermarks."
+ },
+ {
+  "id": "map-band",
+  "prompt": "Generate an image, 16:9 widescreen landscape. Cinematic editorial photograph for a premium financial news site. A classical state capitol dome at dusk seen from a low angle across a plaza, the dome lit by emerald-green light, storm clouds parting with violet light, wide composition, sense of anticipation. Lighting: deep emerald-green and electric violet tones, atmospheric haze, dramatic shadows, film grain, shallow depth of field, magazine-cover quality. No text, no letters, no numbers, no logos, no watermarks."
+ }
+]

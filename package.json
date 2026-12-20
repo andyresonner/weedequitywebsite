@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "articles": "node scripts/build.mjs"
+    "articles": "node scripts/build.mjs",
+    "og": "PLAYWRIGHT_DIR=${PLAYWRIGHT_DIR:-$HOME/finance-motion-test} node scripts/og.mjs"
   }
 }

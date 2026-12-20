@@ -73,6 +73,55 @@ function inline(s) {
   return out;
 }
 
+// Media blocks:
+//   :::figure <side|wide|full|cartoon> /path.jpg      (lines: alt:, caption:, credit:, quote:)
+//   :::meme /path.jpg                                  (lines: top:, bottom:, alt:)
+//   :::signup [headline]                               newsletter box
+//   :::chart                                           the article's data graphic
+const CURRENT = { article: null };
+function kv(lines) {
+  const o = {};
+  for (const l of lines) { const m = l.match(/^\s*(\w+):\s*(.*)$/); if (m) o[m[1]] = m[2].trim(); }
+  return o;
+}
+function mediaBlock(name, args, inner) {
+  const o = kv(inner);
+  if (name === "figure") {
+    const [layout, src] = args.split(/\s+/);
+    const cap = o.caption || o.credit
+      ? `<figcaption>${o.caption ? inline(o.caption) : ""}${o.credit ? ` <span class="credit">${esc(o.credit)}</span>` : ""}</figcaption>` : "";
+    if (layout === "full") {
+      return `<figure class="fig fig-full bleed" data-parallax>
+  <div class="fig-full-media"><img src="${src}" alt="${esc(o.alt || "")}" loading="lazy"></div>
+  ${o.quote ? `<blockquote class="fig-full-quote"><p>${inline(o.quote)}</p></blockquote>` : ""}
+  ${cap}
+</figure>`;
+    }
+    return `<figure class="fig fig-${layout}"><img src="${src}" alt="${esc(o.alt || "")}" loading="lazy">${layout === "cartoon" ? `<span class="fig-tag">WEQ Editorial Cartoon</span>` : ""}${cap}</figure>`;
+  }
+  if (name === "meme") {
+    return `<figure class="fig fig-meme"><div class="meme"><img src="${args.trim()}" alt="${esc(o.alt || "")}" loading="lazy">${o.top ? `<span class="meme-t">${esc(o.top)}</span>` : ""}${o.bottom ? `<span class="meme-b">${esc(o.bottom)}</span>` : ""}</div>${o.caption ? `<figcaption>${inline(o.caption)}</figcaption>` : ""}</figure>`;
+  }
+  if (name === "signup") return signupBox(args || "Get the WEQ Weekly");
+  if (name === "chart") {
+    const a = CURRENT.article;
+    return `<figure class="fig fig-wide fig-data"><img src="/intel/img/${a.slug}.svg" alt="${esc(a.hero_alt || a.title)}" loading="lazy">${o.caption ? `<figcaption>${inline(o.caption)}</figcaption>` : ""}</figure>`;
+  }
+  return null;
+}
+function signupBox(headline, source = "article") {
+  return `<div class="signup" id="weekly">
+  <div class="signup-kicker">Free · Every Monday</div>
+  <h3>${esc(headline)}</h3>
+  <p>The cannabis stock briefing that reads the filings so you don't have to. Five minutes, zero fluff, unsubscribe anytime.</p>
+  <form data-subscribe data-source="${source}" class="signup-form" novalidate>
+    <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+    <button type="submit">Subscribe</button>
+  </form>
+  <p class="signup-msg" role="status"></p>
+</div>`;
+}
+
 function markdown(src) {
   const lines = src.replace(/\r/g, "").split("\n");
   const html = [];
@@ -91,6 +140,8 @@ function markdown(src) {
       i++;
       while (i < lines.length && !/^:::\s*$/.test(lines[i])) inner.push(lines[i++]);
       i++;
+      const special = mediaBlock(box[1], box[2], inner);
+      if (special !== null) { html.push(special); continue; }
       const title = box[2] ? `<p class="box-title">${inline(box[2])}</p>` : "";
       html.push(`<div class="box box-${box[1]}">${title}${markdown(inner.join("\n")).html}</div>`);
       continue;
@@ -195,7 +246,7 @@ function heroSvg(a) {
       const x = left + 165;
       chart += `<text x="${left}" y="${y + rowH * 0.55}" class="lbl">${esc(d.label)}</text>`;
       chart += `<rect x="${x}" y="${y + rowH * 0.18}" width="${Math.max(w, 3).toFixed(1)}" height="${(rowH * 0.5).toFixed(1)}" rx="4" fill="${color}" opacity="0.9"/>`;
-      chart += `<text x="${(x + Math.max(w, 3) + 10).toFixed(1)}" y="${y + rowH * 0.55}" class="val" fill="${color}">${d.val > 0 ? "+" : ""}${d.val}${a.chart_unit ?? "%"}</text>`;
+      chart += `<text x="${(x + Math.max(w, 3) + 10).toFixed(1)}" y="${y + rowH * 0.55}" class="val" fill="${color}">${d.val > 0 && a.chart_signed !== "no" ? "+" : ""}${d.val}${a.chart_unit ?? "%"}</text>`;
     });
     if (a.chart_note) chart += `<text x="${left}" y="${top + items.length * rowH + 30}" class="note">${esc(a.chart_note)}</text>`;
   }
@@ -297,13 +348,53 @@ const HEAD = ({ title, description, url, image, type = "website", extra = "" }) 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&family=Anton&family=Caveat:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/intel.css">
     ${extra}
 </head>`;
 
 // ---------------------------------------------------------------- article page
+function heroHeader(a, img) {
+  const meta = `
+                        <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-widest">
+                            <a href="/market-intel.html" class="text-gray-400 hover:text-white">Market Intel</a><span class="text-gray-600">/</span>
+                            <span style="color:${catColor(a.category)}">${esc(a.category)}</span>
+                            ${a.breaking === "true" ? '<span class="pill-live">Developing</span>' : ""}
+                        </div>
+                        <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-black mt-4 leading-tight">${esc(a.title)}</h1>
+                        <p class="mt-5 text-lg md:text-xl text-gray-200 leading-relaxed">${inline(a.dek)}</p>
+                        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-300">
+                            <span>By <strong class="text-white">${esc(a.author || "Weed Equity Research")}</strong></span>
+                            <span>·</span><time datetime="${a.date}">${fmtDate(a.date)}</time>
+                            ${a.updated ? `<span>·</span><span>Updated ${fmtDate(a.updated)}</span>` : ""}
+                            <span>·</span><span>${a.minutes} min read</span>
+                        </div>
+                        <div class="mt-6 flex gap-3">
+                            <button id="saveBtn" class="btn-ghost"><i class="fa-regular fa-bookmark"></i><span id="saveBtnText">Save</span></button>
+                            <button class="btn-ghost js-copy"><i class="fas fa-link"></i><span>Copy link</span></button>
+                        </div>`;
+  if (a.hero_image) {
+    return `<header class="art-hero art-hero-img" data-parallax>
+                <div class="art-hero-media"><img src="${a.hero_image}" alt="${esc(a.hero_image_alt || "")}" fetchpriority="high"></div>
+                <div class="art-hero-shade"></div>
+                <div class="relative container mx-auto px-6 max-w-6xl pt-40 md:pt-64 pb-12 md:pb-16">
+                    <div class="max-w-3xl">${meta}
+                    </div>
+                </div>
+            </header>`;
+  }
+  return `<header class="art-hero">
+                <div class="container mx-auto px-6 max-w-6xl py-12 md:py-16 grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6">${meta}
+                    </div>
+                    <div class="lg:col-span-6">
+                        <img src="${img}" alt="${esc(a.hero_alt || a.title)}" class="w-full rounded-xl border border-color shadow-2xl" width="1200" height="630">
+                    </div>
+                </div>
+            </header>`;
+}
+
 function articlePage(a, all) {
   const url = `${SITE}/intel/${a.slug}.html`;
   const img = `/intel/img/${a.slug}.svg`;
@@ -327,51 +418,50 @@ function articlePage(a, all) {
     author: { "@type": "Organization", name: a.author || "Weed Equity Research" },
     publisher: { "@type": "Organization", name: "Weed Equity" },
     mainEntityOfPage: url,
+    image: [`${SITE}/intel/og/${a.slug}.jpg`],
+    articleSection: a.category,
+    keywords: a.keywords || undefined,
   };
+  const crumbs = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Market Intel", item: `${SITE}/market-intel.html` },
+      { "@type": "ListItem", position: 3, name: a.title, item: url },
+    ],
+  };
+  const faqs = (a.faq || []).map((q) => { const [Q, A] = q.split("|").map((x) => x.trim()); return { Q, A }; });
+  const faqLd = faqs.length ? { "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faqs.map(({ Q, A }) => ({ "@type": "Question", name: Q, acceptedAnswer: { "@type": "Answer", text: A } })) } : null;
+  const faqHtml = faqs.length ? `<section class="faq"><h2 id="faq">Quick answers</h2>${faqs.map(({ Q, A }) => `<details><summary>${esc(Q)}</summary><p>${inline(A)}</p></details>`).join("")}</section>` : "";
 
   return `${HEAD({
-    title: `${a.title} | Weed Equity`,
-    description: a.dek,
+    title: `${a.seo_title || a.title} | Weed Equity`,
+    description: a.description || a.dek,
     url,
+    image: `${SITE}/intel/og/${a.slug}.jpg`,
     type: "article",
-    extra: `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>`,
+    extra: `<meta property="article:published_time" content="${a.date}">
+    <meta property="article:section" content="${esc(a.category)}">
+    <meta name="twitter:image" content="${SITE}/intel/og/${a.slug}.jpg">
+    <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+    <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
+    ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd)}</script>` : ""}`,
   })}
 <body class="antialiased">
 ${NAV("intel")}
     <div id="progress" aria-hidden="true"></div>
     <main>
         <article data-article-slug="intel/${a.slug}.html">
-            <header class="art-hero">
-                <div class="container mx-auto px-6 max-w-6xl py-12 md:py-16 grid lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-6">
-                        <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-widest">
-                            <span style="color:${catColor(a.category)}">${esc(a.category)}</span>
-                            ${a.breaking === "true" ? '<span class="pill-live">Developing</span>' : ""}
-                        </div>
-                        <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-black mt-4 leading-tight">${esc(a.title)}</h1>
-                        <p class="mt-5 text-lg md:text-xl text-gray-300 leading-relaxed">${inline(a.dek)}</p>
-                        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-400">
-                            <span>By <strong class="text-gray-200">${esc(a.author || "Weed Equity Research")}</strong></span>
-                            <span>·</span><time datetime="${a.date}">${fmtDate(a.date)}</time>
-                            ${a.updated ? `<span>·</span><span>Updated ${fmtDate(a.updated)}</span>` : ""}
-                            <span>·</span><span>${a.minutes} min read</span>
-                        </div>
-                        <div class="mt-6 flex gap-3">
-                            <button id="saveBtn" class="btn-ghost"><i class="fa-regular fa-bookmark"></i><span id="saveBtnText">Save</span></button>
-                            <button class="btn-ghost js-copy"><i class="fas fa-link"></i><span>Copy link</span></button>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-6">
-                        <img src="${img}" alt="${esc(a.hero_alt || a.title)}" class="w-full rounded-xl border border-color shadow-2xl" width="1200" height="630">
-                    </div>
-                </div>
-            </header>
+            ${heroHeader(a, img)}
 
             <div class="bg-light pb-24">
                 <div class="container mx-auto px-6 max-w-6xl">
                     <div class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
                         <div class="lg:col-span-8 article-content">
 ${a.html}
+${faqHtml}
+${signupBox("Get the next one before the market does", "article-end")}
 ${sources}
                             <p class="disclaimer">This article is for information only and is not investment advice. Weed Equity does not hold positions in the securities mentioned unless stated. Prices are closing quotes unless noted and may be delayed.</p>
                             <div class="cta">
@@ -410,6 +500,7 @@ ${FOOTER}
     <script src="/assets/js/supabaseClient.js"></script>
     <script src="/assets/js/authNav.js"></script>
     <script src="/assets/js/article.js"></script>
+    <script src="/assets/js/subscribe.js"></script>
 </body>
 </html>
 `;
@@ -449,9 +540,10 @@ function build() {
     const { meta, body } = parseFrontMatter(fs.readFileSync(path.join(CONTENT, f), "utf8"), f);
     for (const k of ["title", "slug", "date", "category", "dek"]) if (!meta[k]) throw new Error(`${f}: missing "${k}"`);
     if (meta.draft === "true") return null;
+    CURRENT.article = meta;
     const { html, headings } = markdown(body);
     const words = body.split(/\s+/).filter(Boolean).length;
-    return { ...meta, html, headings, minutes: Math.max(1, Math.round(words / 230)), href: `/intel/${meta.slug}.html`, image: `/intel/img/${meta.slug}.svg` };
+    return { ...meta, html, headings, minutes: Math.max(1, Math.round(words / 230)), href: `/intel/${meta.slug}.html`, image: meta.card_image || meta.hero_image || `/intel/img/${meta.slug}.svg` };
   }).filter(Boolean).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
   // Older hand-built pages that still deserve a slot in the lists.
@@ -465,7 +557,7 @@ function build() {
 
   // index for the dashboard (saved-article titles)
   fs.writeFileSync(path.join(OUT, "articles.json"), JSON.stringify(
-    listed.map(({ title, href, category, date, dek }) => ({ title, href: href.replace(/^\//, ""), category, date, dek })), null, 2));
+    listed.map(({ title, href, category, date, dek, slug, kicker, image, hero_stat, hero_stat_label, legacy }) => ({ title, href: href.replace(/^\//, ""), category, date, dek, slug, kicker, image, hero_stat, hero_stat_label, legacy })), null, 2));
 
   // Market Intel: featured + grid + category filters
   const [feat, ...rest] = listed;

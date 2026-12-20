@@ -9,6 +9,16 @@ author: Weed Equity Research
 dek: A DEA judge recommended that adult-use marijuana stay in Schedule I, and MSOS lost a quarter of its value in one session. The ruling isn't final. Here's what it does, what it doesn't touch, and the dates that matter now.
 hero_stat: -25%
 hero_stat_label: MSOS on Friday, Dec 18
+hero_image: /intel/media/dea/hero.jpg
+hero_image_alt: An empty, wood-paneled federal hearing room lit in green and violet, a lone cannabis plant on the witness stand
+seo_title: DEA Judge Rejects Marijuana Rescheduling: What It Means for Cannabis Stocks (MSOS, GTBIF, CURLF)
+description: A DEA judge recommended adult-use marijuana stay in Schedule I and MSOS fell 25% in a day. What the ruling does, what it doesn't, and the dates investors should watch.
+keywords: marijuana rescheduling, DEA judge ruling, Schedule III, MSOS, cannabis stocks, 280E, Terrance Cole
+faq:
+  - Is marijuana still Schedule I after the DEA judge's ruling? | Partly. State-licensed medical marijuana and FDA-approved cannabis drugs have been in Schedule III since April 28, 2026. Adult-use (recreational) marijuana remains in Schedule I, and the December 18 ruling recommended keeping it there.
+  - Is the DEA judge's decision final? | No. It is a recommendation. DEA Administrator Terrance Cole makes the final decision, and no statute sets a deadline for him to act.
+  - Why did cannabis stocks fall so much on December 18? | US multi-state operators were priced for adult-use marijuana leaving Schedule I, which would end the 280E tax penalty on most of their sales. The ruling made that outcome less likely and less predictable, so MSOS fell 25.1% in a single session.
+  - What is the next date to watch? | Around January 7, 2027, when hearing parties are due to file exceptions to the recommendation.
 hero_alt: Bar chart of one-day declines in cannabis stocks on December 18, 2026
 chart_title: Friday, Dec 18 · one-day change
 chart:
@@ -20,7 +30,7 @@ chart:
   - Glass House | -16.2
   - Canopy | -4.0
   - Tilray | 1.1
-chart_note: US OTC/NYSE Arca closing prices. Trulieve per Investing.com.
+chart_note: Closing prices. Trulieve (TRLV) and Glass House (GLAS) trade on the NYSE.
 sources:
   - Federal Register, 91 FR 22714: final rule placing FDA-approved and state-licensed medical marijuana in Schedule III (Apr 28, 2026) | https://www.federalregister.gov/documents/2026/04/28/2026-08176/schedules-of-controlled-substances-rescheduling-of-food-and-drug-administration-approved-products
   - Federal Register, 91 FR 22777: DEA notice of a new hearing on rescheduling marijuana (Apr 28, 2026) | https://www.federalregister.gov/documents/2026/04/28/2026-08177/schedules-of-controlled-substances-rescheduling-of-marijuana
@@ -30,7 +40,7 @@ sources:
   - NORML, "DEA Judge Rejects HHS Recommendation to Reclassify Botanical Cannabis to Schedule III" (Dec 18, 2026) | https://norml.org/blog/2026/12/18/dea-judge-rejects-hhs-recommendation-to-reclassify-botanical-cannabis-to-schedule-iii
   - GreenState / High Times coverage of the recommended decision (Dec 18, 2026) | https://www.greenstate.com/news/dea/
   - Investing.com, "US cannabis stocks plunge after judge rejects nonmedical rescheduling" (Dec 18, 2026) | https://www.investing.com/news/stock-market-news/us-cannabis-stocks-plunge-20-after-judge-rejects-nonmedical-rescheduling-5095703
-  - Price data: Finnhub closing quotes for Dec 18, 2026
+  - Price data: Finnhub closing quotes for Dec 18, 2026; Verano per StockAnalysis
 ---
 
 :::takeaways The short version
@@ -56,6 +66,11 @@ He also gave no weight to comparisons with alcohol and tobacco. And he wrote tha
 
 ## How the hearing was stacked
 
+:::figure cartoon /intel/media/dea/cartoon.jpg
+alt: Editorial cartoon: a cannabis leaf in a lab coat walks out of a jail cell while its identical twin in prison stripes stays locked inside
+caption: Same plant, two schedules. Since April, the medical twin walks; the adult-use twin stays inside.
+:::
+
 The way the hearing was set up matters. That matters for anyone guessing what happens on appeal, or what happens next time.
 
 - **Seven participants** were designated by the DEA Administrator. NORML's counsel says **all seven opposed** rescheduling.
@@ -67,6 +82,10 @@ One side brought nearly all the evidence. The judge then ruled that the other si
 
 ## The market reaction
 
+:::chart
+caption: One-day change in major cannabis names, Friday Dec 18, 2026.
+:::
+
 Cannabis equities sold off hard as the news hit during Friday trading. The selling was concentrated in US multi-state operators (MSOs). Those are the companies whose valuations depend most on federal reform, and especially on relief from the **Section 280E** tax penalty.
 
 | Ticker | Company | Close, Dec 18 | One-day change |
@@ -76,11 +95,20 @@ Cannabis equities sold off hard as the news hit during Friday trading. The selli
 | GTBIF | Green Thumb Industries | $4.65 | -24.3% |
 | CURLF | Curaleaf | $4.88 | -22.5% |
 | CRLBF | Cresco Labs | $0.30 | -21.1% |
-| TCNNF | Trulieve | n/a | -19.3% |
-| GLASF | Glass House Brands | $1.34 | -16.2% |
+| TRLV | Trulieve | $8.85 | -19.3% |
+| VRNO | Verano Holdings | n/a | -39.4% |
+| GLAS | Glass House Brands | $1.34 | -16.2% |
 | CGC | Canopy Growth | $0.42 | -4.0% |
 | TLRY | Tilray Brands | $1.86 | +1.1% |
 | IIPR | Innovative Industrial Properties | $44.34 | +0.9% |
+
+Verano fell even harder than MSOS, down 39.4%, the worst of the large operators.
+
+:::meme /intel/media/dea/meme.jpg
+top: ME: "RESCHEDULING IS BASICALLY DONE"
+bottom: THE DEA JUDGE, FRIDAY AFTERNOON
+alt: A startled trader drops his pizza in front of six screens of red stock charts
+:::
 
 Look at the pattern. The US plant-touching operators fell 16% to 25%. The Canadian names (Tilray, Canopy) and the cannabis REIT (IIPR) barely moved. The market wasn't selling "cannabis" as a whole. It was taking out the premium it had priced in for one specific event: adult-use marijuana leaving Schedule I.
 
@@ -88,9 +116,14 @@ MSOS began the year near $4.72. At $2.66, the ETF is down about **44% in 2026**.
 
 ## Why this hits MSOs so hard: 280E
 
+:::figure full /intel/media/dea/band.jpg
+alt: An empty trading floor lit by a wall of red market screens
+quote: The market wasn't selling "cannabis." It was taking out the premium it had priced in for one specific event.
+:::
+
 Section 280E of the tax code bars businesses "trafficking" in Schedule I or II substances from deducting ordinary business expenses. That includes rent, payroll and marketing. It's the reason many profitable cannabis operators pay effective tax rates that would sink most companies.
 
-Since April 28, sales made under a state **medical** license fall in Schedule III, outside 280E's reach on paper. Adult-use sales do not. For an operator that runs both medical and adult-use stores in the same state, that raises messy questions about allocation, accounting, and what the IRS will accept. We'll unpack those in a follow-up. Friday's ruling took away the clean fix the market had been hoping for, which was moving everything to Schedule III and making the question disappear.
+Since April 28, sales made under a state **medical** license fall in Schedule III, outside 280E's reach on paper. Adult-use sales do not. For an operator that runs both medical and adult-use stores in the same state, that raises messy questions about allocation, accounting, and what the IRS will accept. We unpack those in [our breakdown of IRS Notice 2027-6](/intel/irs-280e-split-schedule.html). Friday's ruling took away the clean fix the market had been hoping for, which was moving everything to Schedule III and making the question disappear.
 
 ## What happens next
 
@@ -99,6 +132,9 @@ Since April 28, sales made under a state **medical** license fall in Schedule II
 - **After that:** A waiting period of at least 25 days. Then the judge sends his recommendation, the full record and any exceptions to Administrator Cole.
 - **Cole's decision:** He can accept or reject the recommendation in a final order. No statute sets a deadline for him.
 - **Then the courts:** NORML says parties with standing would have 30 days to challenge a final order in court. Separately, the April medical rule is already being challenged in a federal appeals court.
+:::
+
+:::signup Get the next filing before the market does
 :::
 
 Here are the three paths we see, and what each would mean for equities.
