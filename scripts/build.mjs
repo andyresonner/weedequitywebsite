@@ -8,7 +8,7 @@
 // and refreshes the article lists in market-intel.html and index.html
 // between <!-- ARTICLES:...:START --> / <!-- ARTICLES:...:END --> markers.
 //
-// No dependencies. Run: npm run build
+// No dependencies. Run: npm run articles
 
 import fs from "node:fs";
 import path from "node:path";
