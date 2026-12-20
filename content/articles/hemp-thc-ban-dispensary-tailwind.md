@@ -47,6 +47,7 @@ sources:
 - **That rules out almost everything on the shelf.** A standard 10 mg gummy is 25 times the limit. Drinks, vapes and delta-8 converted from CBD are all out.
 - **The losers are clear.** Hemp brands, distributors, beverage makers and the convenience-store channel. Industry-commissioned research puts up to **$28.3 billion** in retail revenue at risk.
 - **The winners are less clear.** Licensed dispensaries are the legal place left to buy THC. Ohio, which passed its own 0.4 mg rule in March, shows real gains. But many hemp buyers live in states with **no dispensaries at all**.
+- **Our call:** A real but regional tailwind. Own operators with stores in adult-use states that border big hemp markets. Ignore anyone pitching the full $28 billion.
 :::
 
 ## What actually changed on December 11
@@ -54,18 +55,23 @@ sources:
 The change came from the bill that ended the 2025 government shutdown. Section 781 of that spending law, signed November 12, 2025, rewrote the federal definition of hemp in four ways that matter:
 
 1. **Total THC, not just delta-9.** Hemp is now measured by total THC, including THCA, which converts to THC when heated. The limit is still 0.3% by dry weight. The loophole that let high-THCA flower count as "hemp" is closed.
+:::stat right
+value: 25×
+label: How far over the new federal cap a standard 10 mg gummy is
+:::
+
 2. **A per-container cap.** A finished product is excluded if it holds more than **0.4 milligrams combined** of total THC and cannabinoids with "similar effects." That's per container, not per serving.
 3. **No lab-made THC.** Cannabinoids made outside the plant are excluded. That covers delta-8 converted from CBD, which was the backbone of the gas-station market.
 4. **Industrial hemp is untouched.** Fiber, grain and seed are still hemp.
 
 Anything excluded falls back into the definition of marijuana. The law originally took effect a year after signing. A stopgap spending bill in September pushed most of it back to December 11, and the stopgaps passed in December didn't delay it again. Fully synthetic cannabinoids lost hemp status on the original November 12 date.
 
+## How big is what just got switched off?
+
 :::figure cartoon /intel/media/hemp/cartoon.jpg
 alt: Editorial cartoon: a giant hand in a suit sleeve sweeps colorful THC drink cans off a store shelf into a trash can while a line of customers walks across the street toward a dispensary
 caption: The shelf gets cleared. Where the customers walk next is the investment question.
 :::
-
-## How big is what just got switched off?
 
 Two numbers get mixed up, so here's the difference.
 
@@ -96,6 +102,12 @@ The pain is already in the filings.
 
 Tilray says it leads US hemp THC drinks, but management has said hemp isn't material to the business. We've seen no exit announcement.
 
+:::gif XqpnXaeZPnupy
+ratio: 56.25
+alt: Cartoon news anchor saying and it's gone
+caption: Hemp THC drink revenue, December 11.
+:::
+
 ## The Ohio test case
 
 The best evidence for the bull case comes from a state that got there first. **Ohio's SB 56** reclassified any product with more than 0.4 mg total THC per container as marijuana, sold only through the licensed system. It took effect **March 20, 2026**.
@@ -105,6 +117,10 @@ Here's what operators told investors after that:
 - **Verano** CEO George Archos said Ohio "total receipts were up 25% at the end of the third quarter versus the end of the first quarter." That's the statewide market, not just Verano. The company raised 2026 capex to $54–60 million and said it expects demand to outrun supply after the federal ban.
 - **Cresco** CEO Charles Bachtell said Ohio's "entire market is up over 30% year-over-year."
 - **Jushi** said Ohio enforcement "benefited both our wholesale and retail business."
+
+:::scribble
+Correlation, not proof. Ohio prices fell hard over the same months.
+:::
 
 Be careful with this. Ohio's adult-use market was still maturing in 2026, and prices fell sharply over the same period. Some of that growth would have happened anyway. And a federal court loosened Ohio's rule for part of the year before an appeals court reinstated it in September.
 
@@ -116,6 +132,10 @@ quote: Verano told investors it expects demand to outrun supply after the federa
 ## Why the windfall is smaller than it looks
 
 The sell-side case has been making the rounds. In October, an ATB Cormark analyst told Forbes the ban could be a windfall for MSO growth with little extra spending, with a conservative case of **5–10% organic growth** returning. We think three things cut against the excitement.
+
+:::pull left
+A Georgia buyer who loses a hemp seltzer doesn't get a dispensary.
+:::
 
 **1. Geography.** The states where hemp THC sold most, including **Texas, Florida, Georgia, North Carolina and Tennessee**, have no adult-use dispensaries. Florida is medical-only. A Georgia buyer who loses a hemp seltzer doesn't get a dispensary. They go without, drive to another state, or buy illegally.
 
@@ -137,6 +157,12 @@ The sell-side case has been making the rounds. In October, an ATB Cormark analys
 
 ## Our take
 
-The hemp ban is a real tailwind for licensed operators. It's narrower than the bull case says. The cleanest beneficiaries have retail in adult-use states that border big hemp markets: Illinois, Ohio, Michigan and Missouri. **Verano** was the most explicit about the opportunity and has the Ohio data to back it.
+:::hottake The take nobody wants to hear
+The licensed industry lobbied for years to kill hemp THC. It may come to regret winning.
+
+Hemp proved that millions of people want a 5 mg seltzer at a grocery store, not a trip to a dispensary with a security guard. That was the strongest argument for normal retail of normal cannabis products. Now the industry has helped write the per-container rule into federal law, and the next opponent of adult-use will point to it.
+:::
+
+The hemp ban is a real tailwind for licensed operators. It's narrower than the bull case says. The cleanest beneficiaries have ==retail in adult-use states that border big hemp markets==: Illinois, Ohio, Michigan and Missouri. **Verano** was the most explicit about the opportunity and has the Ohio data to back it.
 
 Don't build a thesis on the $28 billion figure. Most of that money sits in states where the only legal alternative is nothing. And the rule itself is still exposed to a court order, a Senate deal or an FDA list. Watch the first quarter's same-store sales, not the headlines.

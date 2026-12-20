@@ -48,11 +48,17 @@ sources:
 - **What it doesn't touch:** Medical marijuana sold under a state license, and FDA-approved cannabis drugs, have been in Schedule III since April 28. This ruling leaves that alone.
 - **It isn't final.** It's a recommendation. DEA Administrator Terrance Cole makes the call, and there is no legal deadline for him to do it.
 - **The market reaction:** The MSOS ETF fell **25.1% to $2.66** in one session. It is now down roughly 44% for 2026.
+- **Our call:** The selloff priced adult-use rescheduling close to zero. That makes any reversal by the DEA Administrator pure upside, and it makes medical-heavy operators the safer way to own the group.
 :::
 
 ## What the judge actually decided
 
 To understand this ruling you need one piece of background. Since April, federal law has treated marijuana as **two different things**.
+
+:::figure cartoon-left /intel/media/dea/cartoon.jpg
+alt: Editorial cartoon: a cannabis leaf in a lab coat walks out of a jail cell while its identical twin in prison stripes stays locked inside
+caption: Same plant, two schedules. Since April, the medical twin walks; the adult-use twin stays inside.
+:::
 
 On April 28, 2026, the Justice Department published a final rule that moved two categories into Schedule III: drug products approved by the FDA, and marijuana "subject to a state-issued license" for medical purposes. The same rule set up an expedited DEA registration path for state medical licensees. Everything else, meaning the adult-use market that generates most of the industry's revenue in states like Illinois, New Jersey, New York and Michigan, stayed in Schedule I.
 
@@ -66,9 +72,9 @@ He also gave no weight to comparisons with alcohol and tobacco. And he wrote tha
 
 ## How the hearing was stacked
 
-:::figure cartoon /intel/media/dea/cartoon.jpg
-alt: Editorial cartoon: a cannabis leaf in a lab coat walks out of a jail cell while its identical twin in prison stripes stays locked inside
-caption: Same plant, two schedules. Since April, the medical twin walks; the adult-use twin stays inside.
+:::stat right
+value: 444 / 514
+label: Exhibits in the record that came from the seven participants opposing rescheduling
 :::
 
 The way the hearing was set up matters. That matters for anyone guessing what happens on appeal, or what happens next time.
@@ -78,7 +84,11 @@ The way the hearing was set up matters. That matters for anyone guessing what ha
 - NORML asked to participate and was turned down. The hearing was not livestreamed.
 - The original 2024 proposal drew **nearly 43,000 public comments**. Most supported rescheduling or full descheduling.
 
+:::pull left
 One side brought nearly all the evidence. The judge then ruled that the other side hadn't met its burden.
+:::
+
+That isn't a legal argument against the ruling. It's a reason to expect the losing side to say the process was ==built to produce this result==, in its exceptions and later in court.
 
 ## The market reaction
 
@@ -110,6 +120,10 @@ bottom: THE DEA JUDGE, FRIDAY AFTERNOON
 alt: A startled trader drops his pizza in front of six screens of red stock charts
 :::
 
+:::scribble
+The Canadians and the REIT barely moved. That's the tell.
+:::
+
 Look at the pattern. The US plant-touching operators fell 16% to 25%. The Canadian names (Tilray, Canopy) and the cannabis REIT (IIPR) barely moved. The market wasn't selling "cannabis" as a whole. It was taking out the premium it had priced in for one specific event: adult-use marijuana leaving Schedule I.
 
 MSOS began the year near $4.72. At $2.66, the ETF is down about **44% in 2026**. That is our calculation from its early-January price.
@@ -124,6 +138,12 @@ quote: The market wasn't selling "cannabis." It was taking out the premium it ha
 Section 280E of the tax code bars businesses "trafficking" in Schedule I or II substances from deducting ordinary business expenses. That includes rent, payroll and marketing. It's the reason many profitable cannabis operators pay effective tax rates that would sink most companies.
 
 Since April 28, sales made under a state **medical** license fall in Schedule III, outside 280E's reach on paper. Adult-use sales do not. For an operator that runs both medical and adult-use stores in the same state, that raises messy questions about allocation, accounting, and what the IRS will accept. We unpack those in [our breakdown of IRS Notice 2027-6](/intel/irs-280e-split-schedule.html). Friday's ruling took away the clean fix the market had been hoping for, which was moving everything to Schedule III and making the question disappear.
+
+:::gif Z1BTGhofioRxK
+ratio: 96.7
+alt: Cartoon dog sipping coffee in a burning room saying this is fine
+caption: Adult-use MSO holders, Monday morning.
+:::
 
 ## What happens next
 
@@ -151,7 +171,21 @@ Medical stays in Schedule III and adult-use stays in Schedule I. The industry li
 
 There is no deadline. The record could sit while the administration weighs its options or tries a different route, such as a fresh HHS review aimed at adult-use specifically. **Market read:** the worst outcome for sentiment. Cannabis stocks have spent years trading on dates. With no date, there is nothing to trade.
 
+:::meme /intel/media/dea/meme2.jpg
+top: ME AFTER BUYING MSOS AT $5.75
+bottom: "RESCHEDULING IS PRICED IN"
+alt: A smug trader leans back with his feet on the desk while a building collapses in the window behind him
+:::
+
 ## Our take
+
+:::hottake The take nobody wants to hear
+Friday might be the best thing that happened to MSO investors this year.
+
+For two years these stocks traded on a promise with no date. Now the market has priced adult-use rescheduling **near zero**, while medical-heavy operators already have Schedule III status and, as of the same day, a full year of 280E relief from the IRS. If Cole overrules his judge, that's a rally nobody is positioned for. If he doesn't, the price already says so.
+
+The real risk was never this ruling. It's the operators whose balance sheets can't wait another year for Washington.
+:::
 
 Friday's selloff was big, but it was a re-pricing of a probability, not a change in what these businesses earn. Nothing about the ruling changed the revenue at a Trulieve or Green Thumb store over the weekend. What changed is the market's confidence that 280E goes away for adult-use sales on a predictable timeline.
 

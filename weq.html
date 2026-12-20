@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEQ20 Cannabis Stock Index: Live Level, Holdings and Performance | Weed Equity</title>
+<meta name="description" content="The WEQ20 tracks 20 of the most liquid cannabis stocks: US MSOs, Canadian LPs, cannabis REITs and ancillary names. Equal-weighted, rebalanced daily, base 1,000. Live level, holdings, sector sub-indexes and heatmap.">
+<link rel="canonical" href="https://weedequity.com/weq.html">
+<meta property="og:title" content="WEQ20: The Weed Equity Cannabis Index">
+<meta property="og:description" content="20 cannabis stocks. Equal weight. Rebalanced daily. See where the sector really stands.">
+<meta property="og:image" content="https://weedequity.com/intel/og/weq.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/terminal.css">
+<link rel="alternate" type="application/rss+xml" title="Weed Equity" href="/feed.xml">
+<style>
+  .hero-glow { background: radial-gradient(900px 380px at 12% -10%, rgba(52,211,153,.13), transparent 60%), radial-gradient(700px 320px at 95% 0%, rgba(139,92,246,.12), transparent 60%); }
+  .big { font: 800 clamp(3rem, 7vw, 5.4rem)/1 var(--mono); letter-spacing: -.05em; }
+  .meth h3 { font-weight: 700; font-size: 1rem; margin-bottom: .35rem; }
+  .meth p, .meth li { color: var(--tx2); font-size: .9rem; line-height: 1.65; }
+  .secard { padding: 1rem 1.1rem; cursor: pointer; transition: .15s; }
+  .secard:hover, .secard.on { border-color: var(--line2); background: var(--panel2); }
+  .secard.on { box-shadow: inset 0 0 0 1px var(--g); }
+  @media (max-width: 640px) { #heroKpis .kpi { padding: .75rem; } #heroKpis .v { font-size: 1.15rem; } .pnl-h { padding: .9rem 1rem .25rem; } .pnl-b { padding: .6rem 1rem 1rem; } }
+</style>
+</head>
+<body class="weq-app">
+
+<header id="header" class="bg-[#0A0F1A]/85 backdrop-blur-lg sticky top-0 z-50 border-b border-[#1F2A3F]">
+  <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="/index.html" class="font-display text-2xl md:text-3xl font-bold tracking-wider">WEED EQUITY</a>
+    <div class="hidden md:flex items-center space-x-8">
+      <a href="/market-intel.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Market Intel</a>
+      <a href="/index.html#research" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Deep Dives</a>
+      <a href="/weq.html" class="text-sm font-bold text-emerald-400">WEQ20 Index</a>
+      <a id="navLogin" href="/login.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Login</a>
+      <a href="/index.html#subscribe" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-2 px-5 rounded-md transition-colors text-sm">SUBSCRIBE</a>
+    </div>
+    <button id="mobile-menu-button" class="md:hidden focus:outline-none" aria-label="Menu"><i class="fas fa-bars text-2xl"></i></button>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-3">
+    <a href="/market-intel.html" class="block text-gray-300">Market Intel</a>
+    <a href="/index.html#research" class="block text-gray-300">Deep Dives</a>
+    <a href="/weq.html" class="block text-emerald-400">WEQ20 Index</a>
+    <a id="navLoginMobile" href="/login.html" class="block text-gray-300">Login</a>
+    <button id="navLogoutMobile" class="hidden w-full text-left text-gray-300">Log out</button>
+    <a href="/index.html#subscribe" class="block bg-emerald-500 mt-2 text-center text-black font-bold py-2 px-5 rounded-md">SUBSCRIBE</a>
+  </div>
+</header>
+
+<div class="tape" id="tape"><div class="tape-track" id="tapeTrack"><span class="sk" style="width:900px;height:14px"></span></div></div>
+
+<main>
+  <section class="hero-glow border-b border-[#1F2A3F]">
+    <div class="container mx-auto px-6 max-w-7xl pt-12 pb-10">
+      <div class="flex flex-wrap items-center gap-3 eyebrow">
+        <span class="live-dot" id="liveDot"></span><span id="liveTxt">Loading</span>
+        <span class="text-[#2A3853]">/</span><span>Equal-weight · 20 constituents · Base 1,000 = Dec 31, 2025</span>
+      </div>
+      <div class="grid lg:grid-cols-[1fr_auto] gap-8 items-end mt-5">
+        <div>
+          <h1 class="font-display text-3xl md:text-4xl font-black">WEQ20 <span class="text-[#64748B] font-normal">Cannabis Index</span></h1>
+          <div class="flex flex-wrap items-baseline gap-x-5 gap-y-2 mt-4">
+            <div class="big" id="lvl"><span class="sk inline-block" style="width:260px;height:70px"></span></div>
+            <div class="mono text-xl font-bold" id="chg"></div>
+          </div>
+          <p class="text-[#9AA8BF] mt-3 text-sm max-w-2xl" id="heroLine">&nbsp;</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 md:gap-3 min-w-0 lg:min-w-[420px]" id="heroKpis"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container mx-auto px-6 max-w-7xl py-8 space-y-6">
+    <!-- chart -->
+    <section class="pnl fade-in">
+      <div class="pnl-h flex-wrap">
+        <h2><i class="fa-solid fa-chart-line"></i> WEQ20 vs MSOS ETF <span class="normal-case tracking-normal font-medium text-[#64748B]" id="chartSub"></span></h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="seg" id="cmpSeg"><button data-v="level" class="on">Level</button><button data-v="rel">% Chg</button></div>
+          <div class="seg" id="rangeSeg"><button>1M</button><button>3M</button><button>6M</button><button class="on">YTD</button><button>1Y</button><button>2Y</button></div>
+        </div>
+      </div>
+      <div class="pnl-b"><div id="chart" style="height:360px"></div>
+        <div class="flex flex-wrap gap-5 mt-2 text-xs text-[#9AA8BF]"><span><i class="inline-block w-3 h-[3px] bg-[#34D399] align-middle mr-1.5"></i>WEQ20</span><span><i class="inline-block w-3 h-[3px] bg-[#8B5CF6] align-middle mr-1.5"></i>AdvisorShares Pure US Cannabis ETF (MSOS), rebased</span><span id="secLegend"></span></div>
+      </div>
+    </section>
+
+    <!-- sectors -->
+    <section>
+      <div class="flex items-end justify-between mb-3"><h2 class="eyebrow">Sub-indexes <span class="normal-case tracking-normal font-medium">· click to overlay</span></h2></div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="sectors"></div>
+    </section>
+
+    <!-- heatmap -->
+    <section class="pnl" id="greenview">
+      <div class="pnl-h flex-wrap">
+        <h2><i class="fa-solid fa-table-cells-large"></i> GreenView heatmap</h2>
+        <div class="flex items-center gap-4"><div class="hm-legend"><span id="lgLo">−6%</span><i></i><span id="lgHi">+6%</span></div>
+          <div class="seg" id="hmSeg"><button data-v="d1" class="on">1D</button><button data-v="ytd">YTD</button><button data-v="y1">1Y</button></div></div>
+      </div>
+      <div class="pnl-b"><div class="hm" id="hm"><div class="sk w-full" style="height:260px"></div></div></div>
+    </section>
+
+    <!-- holdings -->
+    <section class="pnl">
+      <div class="pnl-h"><h2><i class="fa-solid fa-list"></i> Constituents</h2><span class="text-xs text-[#64748B]">Each weighted 5% · click a column to sort</span></div>
+      <div class="pnl-b overflow-x-auto"><table class="tbl" id="tbl">
+        <thead><tr><th data-k="s">Company</th><th data-k="sec" class="l">Segment</th><th data-k="last">Last</th><th data-k="d1" class="sorted">1D</th><th data-k="ytd">YTD</th><th data-k="y1">1Y</th><th data-k="pos">52-wk range</th><th data-k="spark">90 days</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+
+    <!-- methodology -->
+    <section class="grid lg:grid-cols-3 gap-6 meth" id="methodology">
+      <div class="pnl p-6 lg:col-span-2">
+        <h2 class="eyebrow mb-4">Methodology</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div><h3>What's in it</h3><p>Twenty of the most liquid, US-quoted cannabis equities across four segments: US multi-state operators, Canadian licensed producers and retail, cannabis real-estate and lending, and picks-and-shovels suppliers. Companies in receivership or without reliable daily pricing are excluded.</p></div>
+          <div><h3>How it's weighted</h3><p>Equal weight. Every name counts 5%, rebalanced daily, so a $150 billion cap doesn't drown out a $300 million one. This is how most cannabis investors actually hold the sector: a basket of small positions.</p></div>
+          <div><h3>How it's calculated</h3><p>Daily price return, using adjusted closing prices. Single-day moves are capped at ±60% to absorb data errors and reverse splits. Base 1,000 on the last close of 2025, so the level <em>is</em> your year-to-date return.</p></div>
+          <div><h3>Why not 50?</h3><p>We used to call this the WEQ50. There aren't 50 cannabis stocks worth tracking. After the delistings, receiverships and reverse splits of the last three years, padding the list would mean adding shells. Twenty honest names beat fifty fake ones.</p></div>
+        </div>
+      </div>
+      <div class="pnl p-6">
+        <h2 class="eyebrow mb-4">Fine print</h2>
+        <ul class="space-y-3 list-none">
+          <li><i class="fa-regular fa-clock text-emerald-400 mr-2"></i>Prices are end-of-day and may be delayed. Refreshed every 30 minutes.</li>
+          <li><i class="fa-solid fa-database text-emerald-400 mr-2"></i>Market data from Yahoo Finance. Index math by Weed Equity.</li>
+          <li><i class="fa-solid fa-scale-balanced text-emerald-400 mr-2"></i>The WEQ20 is a research benchmark, not an investable product. Nothing here is investment advice.</li>
+          <li><i class="fa-solid fa-envelope text-emerald-400 mr-2"></i>Think a name belongs in or out? <a class="text-emerald-400 underline" href="mailto:intel@weedequity.com?subject=WEQ20%20constituents">Tell us</a>.</li>
+        </ul>
+        <a href="/login.html" id="ctaTerm" class="btn-g inline-flex items-center gap-2 mt-6"><i class="fa-solid fa-terminal"></i> Track it in your Terminal</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bg-black py-12 mt-10 border-t border-[#1F2A3F]">
+  <div class="container mx-auto px-6 text-sm text-gray-500 flex flex-wrap justify-between gap-4">
+    <span class="font-display text-white text-lg">WEED EQUITY</span>
+    <span>&copy; 2026 Weed Equity. Market data may be delayed. Nothing on this site is financial advice.</span>
+  </div>
+</footer>
+
+<script src="/assets/js/weqkit.js"></script>
+<script>
+(async () => {
+  const W = window.WEQ, { $, pct, px, lvl, dir, esc } = W;
+  document.getElementById("mobile-menu-button").onclick = () => document.getElementById("mobile-menu").classList.toggle("hidden");
+  const d = await W.load();
+  const SEC_C = { "US Operators": "#38BDF8", Canada: "#F472B6", Capital: "#FBBF24", Ancillary: "#A3E635" };
+  const SEC_L = { "US Operators": "US Operators", Canada: "Canada LPs", Capital: "REITs & Lenders", Ancillary: "Ancillary" };
+  const n = d.dates.length, bench = d.benchmark.series;
+  const msosYtd = bench ? (bench[n - 1] / d.base - 1) * 100 : null;
+  const live = d.live;
+  $("#liveDot").classList.toggle("off", !live);
+  $("#liveTxt").textContent = (live ? "Live · " : "Snapshot · ") + "close of " + W.fmtDate(d.asOf);
+
+  $("#lvl").textContent = lvl(d.level);
+  const pts = d.index[n - 1] - d.index[n - 2];
+  $("#chg").innerHTML = `<span class="${dir(d.d1)}">${pts >= 0 ? "▲" : "▼"} ${Math.abs(pts).toFixed(2)} (${pct(d.d1)})</span> <span class="text-[#64748B] text-sm font-medium">1D</span>`;
+  const adv = d.holdings.filter((h) => h.d1 > 0).length, dec = d.holdings.filter((h) => h.d1 < 0).length;
+  const gap = d.ytd - msosYtd;
+  $("#heroLine").innerHTML = `The average cannabis stock is <b class="${dir(d.ytd)}">${pct(d.ytd, 1)}</b> in 2026. MSOS is <b class="${dir(msosYtd)}">${pct(msosYtd, 1)}</b>. ${adv} of 20 names rose on the last session, ${dec} fell.`;
+  const best = d.holdings.filter((h) => h.ytd != null).sort((a, b) => b.ytd - a.ytd);
+  $("#heroKpis").innerHTML = [
+    ["YTD", pct(d.ytd, 1), dir(d.ytd), "since Dec 31"],
+    ["vs MSOS", (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(1) + " pts", dir(gap), "YTD spread"],
+    ["Breadth", `${adv}<span class="text-[#64748B]">/</span>${dec}`, adv >= dec ? "up" : "dn", "adv / dec today"],
+  ].map(([k, v, c, s]) => `<div class="pnl kpi"><div class="eyebrow">${k}</div><div class="v ${c}">${v}</div><div class="text-[11px] text-[#64748B] mt-1">${s}</div></div>`).join("");
+
+  // tape
+  const tape = d.holdings.filter((h) => !h.missing).map((h) => `<a href="https://finance.yahoo.com/quote/${h.s}" target="_blank" rel="noopener"><b>${h.s}</b>${px(h.last)} <span class="${dir(h.d1)}">${pct(h.d1)}</span></a>`).join("");
+  $("#tapeTrack").innerHTML = `<a><b>WEQ20</b>${lvl(d.level)} <span class="${dir(d.d1)}">${pct(d.d1)}</span></a>` + tape + `<a><b>WEQ20</b>${lvl(d.level)} <span class="${dir(d.d1)}">${pct(d.d1)}</span></a>` + tape;
+
+  // chart
+  let range = "YTD", mode = "level"; const overlays = new Set();
+  const draw = () => {
+    const st = W.sliceRange(d, range);
+    const dates = d.dates.slice(st);
+    const rb = (arr) => { const a = arr.slice(st); const b = a.find((x) => x != null); return a.map((x) => (x == null ? null : mode === "rel" ? (x / b - 1) * 100 : x * (d.index[st] / b))); };
+    const series = [{ name: "WEQ20", values: rb(d.index), color: "#34D399", fill: true, width: 2.4 }];
+    if (bench) series.push({ name: "MSOS", values: rb(bench), color: "#8B5CF6", width: 1.6 });
+    overlays.forEach((k) => series.push({ name: SEC_L[k], values: rb(d.sectors[k]), color: SEC_C[k], width: 1.4, dash: "4 3" }));
+    W.lineChart($("#chart"), { dates, series, height: 360, fmt: mode === "rel" ? (v) => (v > 0 ? "+" : "") + v.toFixed(1) + "%" : (v) => v.toFixed(0), baseLine: mode === "rel" ? 0 : range === "YTD" ? 1000 : null });
+    const w = series[0].values, ch = mode === "rel" ? w[w.length - 1] : (w[w.length - 1] / w[0] - 1) * 100;
+    $("#chartSub").innerHTML = `· ${range}: <span class="${dir(ch)}">${pct(ch, 1)}</span>`;
+    $("#secLegend").innerHTML = [...overlays].map((k) => `<span class="mr-4"><i class="inline-block w-3 h-[2px] align-middle mr-1.5" style="background:${SEC_C[k]}"></i>${SEC_L[k]} sub-index</span>`).join("");
+  };
+  $("#rangeSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $("#rangeSeg .on").classList.remove("on"); b.classList.add("on"); range = b.textContent; draw(); };
+  $("#cmpSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $("#cmpSeg .on").classList.remove("on"); b.classList.add("on"); mode = b.dataset.v; draw(); };
+  draw();
+
+  // sectors
+  $("#sectors").innerHTML = W.sectorLevels(d).map((s) => `<div class="pnl secard" data-k="${esc(s.k)}"><div class="flex justify-between items-start"><div><div class="eyebrow" style="color:${SEC_C[s.k]}">${SEC_L[s.k]}</div><div class="mono text-2xl font-bold mt-1">${lvl(s.last)}</div></div><span class="mono text-xs font-semibold ${dir(s.d1)}">${pct(s.d1)}</span></div><div class="mt-2">${W.spark(s.v.slice(-120), { w: 240, h: 40, color: SEC_C[s.k] })}</div><div class="text-xs text-[#9AA8BF] mt-1">YTD <b class="mono ${dir(s.ytd)}">${pct(s.ytd, 1)}</b> · ${d.holdings.filter((h) => h.sec === s.k).length} names</div></div>`).join("");
+  document.querySelectorAll(".secard svg").forEach((s) => { s.setAttribute("width", "100%"); });
+  $("#sectors").onclick = (e) => { const c = e.target.closest(".secard"); if (!c) return; const k = c.dataset.k; overlays.has(k) ? overlays.delete(k) : overlays.add(k); c.classList.toggle("on"); draw(); };
+
+  // heatmap
+  let metric = "d1";
+  const hm = () => { W.heatmap($("#hm"), d.holdings, metric); const sc = { d1: 6, ytd: 60, y1: 70 }[metric]; $("#lgLo").textContent = "−" + sc + "%"; $("#lgHi").textContent = "+" + sc + "%"; };
+  $("#hmSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $("#hmSeg .on").classList.remove("on"); b.classList.add("on"); metric = b.dataset.v; hm(); };
+  hm();
+
+  // table
+  const SEC_CHIP = { "US Operators": "b", Canada: "", Capital: "a", Ancillary: "g" };
+  const rows = d.holdings.filter((h) => !h.missing).map((h) => ({ ...h, pos: h.hi52 > h.lo52 ? (h.last - h.lo52) / (h.hi52 - h.lo52) : 0.5 }));
+  let sk = "d1", asc = false;
+  const tb = () => {
+    rows.sort((a, b) => { const x = a[sk], y = b[sk]; const r = typeof x === "string" ? x.localeCompare(y) : (x ?? -1e9) - (y ?? -1e9); return asc ? r : -r; });
+    $("#tbl tbody").innerHTML = rows.map((h) => `<tr><td><a href="https://finance.yahoo.com/quote/${h.s}" target="_blank" rel="noopener" class="flex flex-col"><span class="sym">${h.s}</span><span class="nm">${esc(h.n)}</span></a></td><td class="l"><span class="chip ${SEC_CHIP[h.sec]}">${SEC_L[h.sec]}</span></td><td>${px(h.last)}</td><td><span class="pill ${dir(h.d1)}">${pct(h.d1)}</span></td><td class="${dir(h.ytd)}">${pct(h.ytd, 1)}</td><td class="${dir(h.y1)}">${pct(h.y1, 1)}</td><td><span class="text-[10px] text-[#64748B] mr-2">${px(h.lo52)}</span><span class="range52"><i style="left:${(h.pos * 100).toFixed(0)}%"></i></span><span class="text-[10px] text-[#64748B] ml-2">${px(h.hi52)}</span></td><td>${W.spark(h.spark)}</td></tr>`).join("");
+  };
+  document.querySelectorAll("#tbl th").forEach((th) => th.onclick = () => {
+    const k = th.dataset.k; if (k === "spark") return;
+    asc = sk === k ? !asc : k === "s" || k === "sec"; sk = k;
+    document.querySelectorAll("#tbl th").forEach((t) => t.classList.remove("sorted", "asc")); th.classList.add("sorted"); if (asc) th.classList.add("asc"); tb();
+  });
+  tb();
+
+  // logged-in CTA
+  const sb = window.WE?.sb; if (sb) { const { data } = await sb.auth.getSession(); if (data?.session) { const c = $("#ctaTerm"); c.href = "/dashboard.html"; c.innerHTML = '<i class="fa-solid fa-terminal"></i> Open your Terminal'; } }
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabaseClient.js"></script>
+<script src="/assets/js/authNav.js"></script>
+</body>
+</html>

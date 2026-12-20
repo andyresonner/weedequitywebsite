@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/weq50.html", "destination": "/weq.html", "permanent": true },
+    { "source": "/weq50", "destination": "/weq.html", "permanent": true },
+    { "source": "/greenview.html", "destination": "/dashboard.html#greenview", "permanent": false },
+    { "source": "/greenview", "destination": "/dashboard.html#greenview", "permanent": false }
+  ]
+}

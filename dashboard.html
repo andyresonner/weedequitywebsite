@@ -3,297 +3,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard | Weed Equity</title>
-
+<title>Terminal | Weed Equity</title>
+<meta name="robots" content="noindex">
 <script src="https://cdn.tailwindcss.com"></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/terminal.css">
 <style>
-:root {
-  --bg-dark: #0f172a;
-  --accent-green: #34D399;
-  --accent-purple: #8B5CF6;
-}
-
-body {
-  background: radial-gradient(circle at 20% 20%, rgba(52,211,153,0.08), transparent 40%),
-              radial-gradient(circle at 80% 80%, rgba(139,92,246,0.08), transparent 40%),
-              #0f172a;
-  font-family: 'Inter', sans-serif;
-  color: #f9fafb;
-  overflow-x: hidden;
-}
-
-/* subtle animated grid */
-.grid-bg {
-  position: fixed;
-  inset: 0;
-  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-  animation: gridMove 40s linear infinite;
-  z-index: 0;
-}
-
-@keyframes gridMove {
-  from { background-position: 0 0; }
-  to { background-position: 60px 60px; }
-}
-
-.card {
-  background: rgba(31,41,55,0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.05);
-}
-
-.glow {
-  box-shadow: 0 0 15px rgba(52,211,153,0.4);
-}
+  .greet { font: 900 clamp(1.6rem, 3vw, 2.2rem)/1.1 "Playfair Display", serif; }
+  .mkt { display: inline-flex; align-items: center; gap: .45rem; font: 600 .72rem var(--mono); color: var(--tx2); border: 1px solid var(--line); border-radius: 999px; padding: .28rem .7rem; background: var(--bg2); }
+  .wl-empty { border: 1px dashed var(--line2); border-radius: 10px; padding: 1.5rem; text-align: center; color: var(--tx2); font-size: .85rem; }
+  .sugg button { font: 600 .72rem var(--mono); border: 1px solid var(--line2); border-radius: 6px; padding: .2rem .5rem; color: var(--tx2); }
+  .sugg button:hover { color: var(--g); border-color: var(--g); }
+  .brief { background: radial-gradient(500px 200px at 100% 0, rgba(139,92,246,.18), transparent 70%), linear-gradient(180deg, var(--panel), var(--bg2)); }
+  .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translate(-50%, 1rem); opacity: 0; background: var(--panel2); border: 1px solid var(--line2); color: var(--tx); padding: .6rem 1rem; border-radius: 10px; font-size: .85rem; transition: .25s; z-index: 100; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #gate { position: fixed; inset: 0; background: var(--bg); z-index: 200; display: grid; place-items: center; }
 </style>
 </head>
+<body class="weq-app">
+<div id="gate"><div class="flex items-center gap-3 text-[#9AA8BF] mono text-sm"><span class="live-dot"></span> Opening your Terminal…</div></div>
 
-<body class="min-h-screen">
-
-<div class="grid-bg"></div>
-
-<div class="relative z-10">
-
-<header class="p-6 flex justify-between items-center">
-  <a href="index.html" class="text-2xl font-bold tracking-wide hover:text-white">WEED EQUITY</a>
-  <div class="flex items-center gap-4">
-    <span id="userEmail" class="text-sm text-gray-400"></span>
-    <button id="logoutBtn" class="text-sm text-gray-300 hover:text-white">Logout</button>
+<header class="bg-[#0A0F1A]/90 backdrop-blur-lg sticky top-0 z-50 border-b border-[#1F2A3F] h-16">
+  <nav class="px-6 h-16 flex justify-between items-center">
+    <div class="flex items-center gap-5">
+      <a href="/index.html" class="font-display text-2xl font-bold tracking-wider">WEED EQUITY</a>
+      <span class="hidden md:inline mono text-[11px] font-bold tracking-[.2em] text-emerald-400 border border-emerald-400/30 bg-emerald-400/5 rounded px-2 py-0.5">TERMINAL</span>
+    </div>
+    <div class="hidden md:flex items-center space-x-8">
+      <a href="/market-intel.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Market Intel</a>
+      <a href="/index.html#research" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Deep Dives</a>
+      <a href="/weq.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">WEQ20 Index</a>
+      <a id="navLogin" href="/login.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Login</a>
+    </div>
+    <button id="mobile-menu-button" class="md:hidden focus:outline-none" aria-label="Menu"><i class="fas fa-bars text-2xl"></i></button>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-3 bg-[#0A0F1A] border-b border-[#1F2A3F]">
+    <a href="/market-intel.html" class="block text-gray-300">Market Intel</a>
+    <a href="/index.html#research" class="block text-gray-300">Deep Dives</a>
+    <a href="/weq.html" class="block text-gray-300">WEQ20 Index</a>
+    <a id="navLoginMobile" href="/login.html" class="block text-gray-300">Login</a>
+    <button id="navLogoutMobile" class="hidden w-full text-left text-gray-300">Log out</button>
   </div>
 </header>
 
-<main class="max-w-6xl mx-auto px-6 py-10">
+<div class="shell">
+  <aside class="side">
+    <div class="grp">Terminal</div>
+    <a class="nav on" href="#overview"><i class="fa-solid fa-gauge-high"></i>Overview<kbd>1</kbd></a>
+    <a class="nav" href="#watchlist"><i class="fa-regular fa-star"></i>Watchlist<kbd>2</kbd></a>
+    <a class="nav" href="#greenview"><i class="fa-solid fa-table-cells-large"></i>GreenView<kbd>3</kbd></a>
+    <a class="nav" href="#calendar"><i class="fa-regular fa-calendar"></i>Catalysts<kbd>4</kbd></a>
+    <a class="nav" href="#saved"><i class="fa-regular fa-bookmark"></i>Saved<kbd>5</kbd></a>
+    <div class="grp">Research</div>
+    <a class="nav" href="/market-intel.html"><i class="fa-regular fa-newspaper"></i>Market Intel</a>
+    <a class="nav" href="/weq.html"><i class="fa-solid fa-chart-line"></i>WEQ20 Index</a>
+    <a class="nav" href="#account"><i class="fa-regular fa-user"></i>Account</a>
+    <div class="side-foot mt-auto pt-6 px-3 text-[11px] text-[#64748B] leading-relaxed">
+      <div class="flex items-center gap-2 mb-1"><span class="live-dot" id="sideDot"></span><span id="sideData" class="mono">Loading data…</span></div>
+      Prices may be delayed. Not investment advice.
+    </div>
+  </aside>
 
-  <div class="flex items-end justify-between gap-6 flex-wrap">
-    <h2 class="text-4xl font-bold">Your Dashboard</h2>
-    <a href="greenview.html" class="text-sm text-emerald-300 hover:text-emerald-200 underline">
-      Open GreenView →
-    </a>
-  </div>
-
-  <div class="grid md:grid-cols-3 gap-8 mt-10">
-
-    <!-- Watchlist -->
-    <div class="card p-6 rounded-xl">
-      <h3 class="text-xl font-semibold mb-4">Watchlist</h3>
-
-      <!-- Add stock -->
-      <div class="flex gap-2">
-        <input id="watchSymbol" placeholder="Add ticker (e.g., TLRY)"
-          class="w-full bg-gray-900/60 border border-gray-700 rounded px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-emerald-500"/>
-        <button id="addWatchBtn"
-          class="bg-emerald-500 text-black font-bold px-4 rounded hover:bg-emerald-400 transition">
-          Add
-        </button>
+  <main class="main">
+    <!-- greeting -->
+    <section id="overview" class="sec-anchor flex flex-wrap items-end justify-between gap-4 mb-5">
+      <div>
+        <div class="eyebrow" id="today">&nbsp;</div>
+        <h1 class="greet mt-1" id="greet">Welcome back.</h1>
       </div>
+      <div class="flex items-center gap-2 flex-wrap"><span class="mkt" id="mkt"><span class="live-dot off"></span>—</span><span class="mkt" id="asof">—</span></div>
+    </section>
 
-      <ul id="watchlist" class="space-y-2 text-gray-300 text-sm mt-5">
-        <li class="text-gray-400">Loading…</li>
-      </ul>
-    </div>
+    <div class="tape rounded-xl border border-[#1F2A3F] mb-6"><div class="tape-track" id="tapeTrack"><span class="sk" style="width:900px;height:14px"></span></div></div>
 
-    <!-- Saved Articles -->
-    <div class="card p-6 rounded-xl">
-      <h3 class="text-xl font-semibold mb-4">Saved Articles</h3>
-      <ul id="savedArticles" class="space-y-2 text-gray-300 text-sm">
-        <li class="text-gray-400">Loading…</li>
-      </ul>
-      <p class="text-xs text-gray-500 mt-4">
-        Tip: we’ll add “Save” buttons on article pages next.
-      </p>
-    </div>
+    <!-- KPIs -->
+    <section class="grid grid-cols-2 xl:grid-cols-5 gap-4 mb-6" id="kpis">
+      <div class="pnl kpi"><div class="sk h-16"></div></div><div class="pnl kpi"><div class="sk h-16"></div></div><div class="pnl kpi"><div class="sk h-16"></div></div><div class="pnl kpi"><div class="sk h-16"></div></div><div class="pnl kpi hidden xl:block"><div class="sk h-16"></div></div>
+    </section>
 
-    <!-- GreenView -->
-    <div class="card p-6 rounded-xl glow">
-      <h3 class="text-xl font-semibold mb-4">GreenView</h3>
-      <p class="text-gray-400 text-sm mb-6">
-        Real-time cannabis market heatmap. Your watchlist becomes your heatmap universe.
-      </p>
-      <a href="greenview.html"
-         class="block text-center bg-purple-500 hover:bg-purple-400 text-white py-2 rounded transition">
-        Enter GreenView →
-      </a>
-    </div>
+    <section class="grid xl:grid-cols-[minmax(0,1fr)_360px] gap-6 mb-6">
+      <div class="pnl">
+        <div class="pnl-h flex-wrap"><h2><i class="fa-solid fa-chart-line"></i> WEQ20 vs MSOS <span class="normal-case tracking-normal font-medium text-[#64748B]" id="chartSub"></span></h2>
+          <div class="seg" id="rangeSeg"><button>1M</button><button>3M</button><button class="on">YTD</button><button>1Y</button><button>2Y</button></div></div>
+        <div class="pnl-b"><div id="chart" style="height:300px"></div></div>
+      </div>
+      <div class="pnl brief">
+        <div class="pnl-h"><h2><i class="fa-solid fa-bolt"></i> The brief</h2><a href="/market-intel.html" class="text-xs text-[#9AA8BF] hover:text-white">All intel →</a></div>
+        <div class="pnl-b pt-1" id="brief"><div class="sk h-56"></div></div>
+      </div>
+    </section>
 
-  </div>
+    <!-- watchlist -->
+    <section id="watchlist" class="sec-anchor pnl mb-6">
+      <div class="pnl-h flex-wrap">
+        <h2><i class="fa-regular fa-star"></i> Your watchlist <span class="normal-case tracking-normal font-medium text-[#64748B]" id="wlCount"></span></h2>
+        <form id="wlForm" class="flex gap-2"><input id="wlIn" class="inp w-36" placeholder="Add ticker" maxlength="10" autocomplete="off" aria-label="Ticker"><button class="btn-g"><i class="fa-solid fa-plus"></i></button></form>
+      </div>
+      <div class="pnl-b overflow-x-auto" id="wlBody"><div class="sk h-24"></div></div>
+    </section>
 
-</main>
+    <!-- greenview -->
+    <section id="greenview" class="sec-anchor pnl mb-6">
+      <div class="pnl-h flex-wrap">
+        <h2><i class="fa-solid fa-table-cells-large"></i> GreenView <span class="normal-case tracking-normal font-medium text-[#64748B]">· WEQ20 by segment + your names</span></h2>
+        <div class="flex items-center gap-4"><div class="hm-legend"><span id="lgLo">−6%</span><i></i><span id="lgHi">+6%</span></div>
+          <div class="seg" id="hmSeg"><button data-v="d1" class="on">1D</button><button data-v="ytd">YTD</button><button data-v="y1">1Y</button></div></div>
+      </div>
+      <div class="pnl-b"><div class="hm" id="hm"><div class="sk w-full h-64"></div></div></div>
+    </section>
 
+    <section class="grid lg:grid-cols-2 gap-6 mb-6">
+      <!-- calendar -->
+      <div id="calendar" class="sec-anchor pnl">
+        <div class="pnl-h"><h2><i class="fa-regular fa-calendar"></i> Catalyst calendar</h2><span class="text-xs text-[#64748B]" id="calNext"></span></div>
+        <div class="pnl-b"><ul class="cal" id="cal"></ul></div>
+      </div>
+      <!-- saved -->
+      <div id="saved" class="sec-anchor pnl">
+        <div class="pnl-h"><h2><i class="fa-regular fa-bookmark"></i> Saved research</h2><span class="text-xs text-[#64748B]" id="savedCount"></span></div>
+        <div class="pnl-b" id="savedBody"><div class="sk h-40"></div></div>
+      </div>
+    </section>
+
+    <!-- account -->
+    <section id="account" class="sec-anchor pnl">
+      <div class="pnl-h"><h2><i class="fa-regular fa-user"></i> Account</h2></div>
+      <div class="pnl-b grid md:grid-cols-3 gap-6">
+        <div class="flex items-center gap-4">
+          <div id="avatar" class="w-14 h-14 rounded-full grid place-items-center font-bold text-lg text-[#04130D]" style="background:linear-gradient(135deg,#34D399,#8B5CF6)">··</div>
+          <div><div class="font-semibold" id="accEmail">—</div><div class="text-xs text-[#9AA8BF] mt-0.5" id="accSince">—</div><span class="chip g mt-2">Free member</span></div>
+        </div>
+        <div>
+          <div class="eyebrow mb-2">WEQ Weekly</div>
+          <p class="text-sm text-[#9AA8BF] mb-3">The Monday briefing: what moved, what's next, and the one chart that matters.</p>
+          <button id="subBtn" class="btn-o"><i class="fa-regular fa-envelope mr-1.5"></i>Send it to my inbox</button>
+        </div>
+        <div>
+          <div class="eyebrow mb-2">Security & help</div>
+          <div class="flex flex-wrap gap-2">
+            <a href="/reset-password.html" class="btn-o"><i class="fa-solid fa-key mr-1.5"></i>Change password</a>
+            <a href="mailto:intel@weedequity.com?subject=Help" class="btn-o"><i class="fa-regular fa-life-ring mr-1.5"></i>Help</a>
+            <button data-signout class="btn-o text-red-300"><i class="fa-solid fa-arrow-right-from-bracket mr-1.5"></i>Log out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
+<div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/supabaseClient.js"></script>
-
+<script src="/assets/js/supabaseClient.js"></script>
+<script src="/assets/js/weqkit.js"></script>
 <script>
-  const sb = window.WE.sb;
+(async () => {
+  const W = window.WEQ, { $, pct, px, lvl, dir, esc } = W, sb = window.WE.sb;
+  document.getElementById("mobile-menu-button").onclick = () => document.getElementById("mobile-menu").classList.toggle("hidden");
+  const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); };
 
-  const emailEl = document.getElementById("userEmail");
-  const watchlistEl = document.getElementById("watchlist");
-  const savedEl = document.getElementById("savedArticles");
+  // --- auth gate
+  const { data: ud } = await sb.auth.getUser();
+  const user = ud?.user;
+  if (!user) { location.replace("/login.html?next=dashboard.html"); return; }
+  $("#gate").remove();
 
-  const watchSymbolEl = document.getElementById("watchSymbol");
-  const addWatchBtn = document.getElementById("addWatchBtn");
+  // --- greeting / clock
+  const now = new Date();
+  const et = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const h = et.getHours(), m = et.getMinutes(), wd = et.getDay();
+  const part = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  const handle = (user.user_metadata?.full_name || user.email.split("@")[0]).split(/[ ._-]/)[0];
+  $("#greet").textContent = `${part}, ${handle.charAt(0).toUpperCase() + handle.slice(1)}.`;
+  $("#today").textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const open = wd > 0 && wd < 6 && (h > 9 || (h === 9 && m >= 30)) && h < 16;
+  $("#mkt").innerHTML = `<span class="live-dot ${open ? "" : "off"}"></span>US market ${open ? "open" : "closed"}`;
 
-  let currentUser = null;
+  // --- account
+  $("#accEmail").textContent = user.email;
+  $("#accSince").textContent = "Member since " + new Date(user.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  $("#avatar").textContent = user.email.slice(0, 2).toUpperCase();
+  $("#subBtn").onclick = async () => {
+    const { error } = await sb.from("newsletter_subscribers").insert({ email: user.email, source: "terminal", page: "/dashboard.html" });
+    if (error && error.code !== "23505") return toast("Couldn't subscribe. Try again in a minute.");
+    $("#subBtn").innerHTML = '<i class="fa-solid fa-check mr-1.5"></i>You\'re on the list'; $("#subBtn").disabled = true;
+    toast(error ? "You're already subscribed." : "Subscribed. See you Monday.");
+  };
+  document.querySelectorAll("[data-signout]").forEach((b) => b.onclick = async () => { await sb.auth.signOut(); location.href = "/index.html"; });
 
-  async function requireUser() {
-    const { data } = await sb.auth.getUser();
-    if (!data?.user) {
-      window.location.href = "login.html?next=dashboard.html";
-      return null;
-    }
-    currentUser = data.user;
-    emailEl.textContent = data.user.email;
-    return data.user;
-  }
+  // --- data
+  let watch = [];
+  const loadWatch = async () => {
+    const { data } = await sb.from("watchlist").select("symbol, created_at").eq("user_id", user.id).order("created_at", { ascending: true });
+    watch = (data || []).map((r) => r.symbol.toUpperCase());
+  };
+  await loadWatch();
+  let d = await W.load(watch);
+  let rt = {};
+  const byS = () => Object.fromEntries([...d.holdings, ...(d.extras || [])].filter((x) => !x.missing).map((x) => [x.s, x]));
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, (m) => ({
-      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-    }[m]));
-  }
+  $("#sideDot").classList.toggle("off", !d.live);
+  $("#sideData").textContent = (d.live ? "Live" : "Snapshot") + " · " + W.fmtDate(d.asOf, { month: "short", day: "numeric" }) + " close";
+  $("#asof").textContent = "Data: close of " + W.fmtDate(d.asOf);
 
-  async function loadWatchlist() {
-    if (!currentUser) return;
+  // tape
+  const tapeItems = d.holdings.filter((x) => !x.missing).map((x) => `<a href="https://finance.yahoo.com/quote/${x.s}" target="_blank" rel="noopener"><b>${x.s}</b>${px(x.last)} <span class="${dir(x.d1)}">${pct(x.d1)}</span></a>`).join("");
+  const head = `<a href="/weq.html"><b>WEQ20</b>${lvl(d.level)} <span class="${dir(d.d1)}">${pct(d.d1)}</span></a>`;
+  $("#tapeTrack").innerHTML = head + tapeItems + head + tapeItems;
 
-    const { data, error } = await sb
-      .from("watchlist")
-      .select("symbol, created_at")
-      .eq("user_id", currentUser.id)
-      .order("created_at", { ascending: false });
+  // KPIs
+  const n = d.dates.length, bench = d.benchmark.series;
+  const msos1d = bench ? (bench[n - 1] / bench[n - 2] - 1) * 100 : null, msosYtd = bench ? (bench[n - 1] / d.base - 1) * 100 : null;
+  const hs = d.holdings.filter((x) => !x.missing && x.d1 != null).sort((a, b) => b.d1 - a.d1);
+  const adv = hs.filter((x) => x.d1 > 0).length;
+  const kpi = (k, v, c, s, href) => `<a ${href ? `href="${href}"` : ""} class="pnl kpi block hover:border-[#2A3853] transition fade-in"><div class="eyebrow">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></a>`;
+  $("#kpis").innerHTML =
+    kpi("WEQ20", lvl(d.level), "", `<span class="${dir(d.d1)}">${pct(d.d1)}</span> <span class="text-[#64748B]">· YTD</span> <span class="${dir(d.ytd)}">${pct(d.ytd, 1)}</span>`, "/weq.html") +
+    kpi("MSOS ETF · YTD", pct(msosYtd, 1), dir(msosYtd), `<span class="text-[#64748B]">1D</span> <span class="${dir(msos1d)}">${pct(msos1d)}</span>`) +
+    kpi("Top gainer", hs[0].s, "up", `<span class="up">${pct(hs[0].d1)}</span> <span class="text-[#64748B]">· ${esc(hs[0].n)}</span>`) +
+    kpi("Top loser", hs[hs.length - 1].s, "dn", `<span class="dn">${pct(hs[hs.length - 1].d1)}</span> <span class="text-[#64748B]">· ${esc(hs[hs.length - 1].n)}</span>`) +
+    `<div class="pnl kpi hidden xl:block fade-in"><div class="eyebrow">Breadth</div><div class="v">${adv}<span class="text-[#64748B]">/</span>${hs.length - adv}</div><div class="mt-2 h-1.5 rounded bg-[#F87171]/70 overflow-hidden"><div class="h-full bg-[#34D399]" style="width:${(adv / hs.length) * 100}%"></div></div><div class="text-[11px] text-[#64748B] mt-1.5">advancers / decliners</div></div>`;
 
-    if (error) {
-      watchlistEl.innerHTML = `<li class="text-red-300">${esc(error.message)}</li>`;
+  // chart
+  let range = "YTD";
+  const draw = () => {
+    const st = W.sliceRange(d, range), dates = d.dates.slice(st);
+    const rb = (arr) => { const a = arr.slice(st); const b = a.find((x) => x != null); return a.map((x) => (x == null ? null : (x / b - 1) * 100)); };
+    const series = [{ name: "WEQ20", values: rb(d.index), color: "#34D399", fill: true, width: 2.2 }];
+    if (bench) series.push({ name: "MSOS", values: rb(bench), color: "#8B5CF6", width: 1.5 });
+    W.lineChart($("#chart"), { dates, series, height: 300, fmt: (v) => (v > 0 ? "+" : "") + v.toFixed(0) + "%", baseLine: 0 });
+    const w = series[0].values; $("#chartSub").innerHTML = `· ${range} <span class="${dir(w[w.length - 1])}">${pct(w[w.length - 1], 1)}</span>`;
+  };
+  $("#rangeSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $("#rangeSeg .on").classList.remove("on"); b.classList.add("on"); range = b.textContent; draw(); };
+  draw();
+
+  // brief = latest intel
+  let articles = [];
+  try { articles = await (await fetch("/intel/articles.json")).json(); } catch (e) {}
+  const latest = articles.filter((a) => !a.legacy).slice(0, 4);
+  $("#brief").innerHTML = latest.length ? latest.map((a, i) => i === 0
+    ? `<a href="/${esc(a.href)}" class="block mb-3 group"><div class="relative rounded-lg overflow-hidden border border-[#1F2A3F]"><img src="${esc(a.image)}" alt="" class="w-full h-36 object-cover group-hover:scale-[1.03] transition duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent"></div><div class="absolute bottom-0 p-3"><div class="text-[10px] font-bold tracking-[.14em] uppercase text-violet-300">${esc(a.kicker || a.category)}</div><div class="font-semibold leading-snug mt-0.5">${esc(a.title)}</div></div></div></a>`
+    : `<a href="/${esc(a.href)}" class="flex gap-3 py-2 border-t border-[#1F2A3F] group"><span class="mono text-xs text-[#64748B] pt-0.5">0${i + 1}</span><span class="text-sm text-[#C9D3E3] group-hover:text-white leading-snug">${esc(a.title)}</span></a>`).join("") : `<p class="text-sm text-[#9AA8BF]">No new intel yet.</p>`;
+
+  // watchlist
+  const SUGG = ["TRLV", "GTBIF", "CURLF", "TLRY", "IIPR", "MSOS"];
+  const renderWatch = () => {
+    const S = byS();
+    $("#wlCount").textContent = watch.length ? `· ${watch.length} name${watch.length > 1 ? "s" : ""}` : "";
+    if (!watch.length) {
+      $("#wlBody").innerHTML = `<div class="wl-empty"><i class="fa-regular fa-star text-2xl text-[#2A3853] mb-2 block"></i>Your watchlist is empty. Add a ticker above or start with one of these:<div class="sugg flex flex-wrap justify-center gap-2 mt-3">${SUGG.map((s) => `<button data-add="${s}">+ ${s}</button>`).join("")}</div></div>`;
       return;
     }
+    $("#wlBody").innerHTML = `<table class="tbl"><thead><tr><th>Ticker</th><th>Last</th><th>1D</th><th>YTD</th><th>1Y</th><th>52-wk range</th><th>90 days</th><th></th></tr></thead><tbody>${watch.map((s) => {
+      const x = S[s] || {}; const q = rt[s];
+      const last = q?.c ?? x.last, d1 = q?.dp ?? x.d1;
+      const pos = x.hi52 > x.lo52 ? (last - x.lo52) / (x.hi52 - x.lo52) : null;
+      return `<tr><td><a href="https://finance.yahoo.com/quote/${esc(s)}" target="_blank" rel="noopener" class="flex flex-col"><span class="sym">${esc(s)}</span><span class="nm">${esc(x.n || "—")}</span></a></td><td>${px(last)}</td><td><span class="pill ${dir(d1)}">${pct(d1)}</span></td><td class="${dir(x.ytd)}">${pct(x.ytd, 1)}</td><td class="${dir(x.y1)}">${pct(x.y1, 1)}</td><td>${pos == null ? "—" : `<span class="range52"><i style="left:${Math.max(0, Math.min(100, pos * 100)).toFixed(0)}%"></i></span>`}</td><td>${x.spark ? W.spark(x.spark) : '<span class="text-[#64748B] text-xs">no history</span>'}</td><td><button class="x-btn" data-del="${esc(s)}" aria-label="Remove ${esc(s)}"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
+    }).join("")}</tbody></table>`;
+  };
+  const addSym = async (raw) => {
+    const s = raw.trim().toUpperCase().replace(/[^A-Z.\-]/g, "");
+    if (!s) return; if (watch.includes(s)) return toast(`${s} is already on your watchlist`);
+    const { error } = await sb.from("watchlist").insert({ user_id: user.id, symbol: s });
+    if (error) return toast("Couldn't add " + s);
+    watch.push(s); toast(`Added ${s}`);
+    if (!byS()[s]) { const nd = await W.load(watch); if (nd.extras) d.extras = nd.extras; }
+    rt = { ...rt, ...(await W.quotes([s])) };
+    renderWatch(); hm();
+  };
+  $("#wlForm").onsubmit = (e) => { e.preventDefault(); addSym($("#wlIn").value); $("#wlIn").value = ""; };
+  $("#wlBody").onclick = async (e) => {
+    const a = e.target.closest("[data-add]"); if (a) return addSym(a.dataset.add);
+    const del = e.target.closest("[data-del]"); if (!del) return;
+    const s = del.dataset.del;
+    await sb.from("watchlist").delete().eq("user_id", user.id).eq("symbol", s);
+    watch = watch.filter((x) => x !== s); toast(`Removed ${s}`); renderWatch(); hm();
+  };
+  renderWatch();
+  W.quotes(watch).then((q) => { rt = q; if (Object.keys(q).length) renderWatch(); });
 
-    if (!data || data.length === 0) {
-      watchlistEl.innerHTML = `<li class="text-gray-400">No stocks added yet.</li>`;
-      return;
-    }
+  // greenview
+  let metric = "d1";
+  const hm = () => {
+    const S = byS(); const mine = watch.map((s) => S[s]).filter(Boolean).map((x) => ({ ...x, sec: "Your watchlist" }));
+    W.heatmap($("#hm"), d.holdings, metric, { extras: mine });
+    const sc = { d1: 6, ytd: 60, y1: 70 }[metric]; $("#lgLo").textContent = "−" + sc + "%"; $("#lgHi").textContent = "+" + sc + "%";
+  };
+  $("#hmSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $("#hmSeg .on").classList.remove("on"); b.classList.add("on"); metric = b.dataset.v; hm(); };
+  hm();
 
-    watchlistEl.innerHTML = data.map(row => `
-      <li class="flex items-center justify-between">
-        <span class="font-semibold">${esc(row.symbol)}</span>
-        <button class="remove-watch text-xs text-red-300 hover:text-red-200" data-symbol="${esc(row.symbol)}">
-          Remove
-        </button>
-      </li>
-    `).join("");
+  // catalysts (dates from our published coverage)
+  const CAL = [
+    ["2027-01-07", "DEA hearing: exceptions due", "Parties file objections to the judge's Schedule I recommendation. Approximate date.", "intel/dea-judge-rejects-rescheduling.html", "b"],
+    ["2027-01-31", "IRS 280E split deadline", "Mixed operators must establish a separate Schedule III business to get 2026 relief.", "intel/irs-280e-split-schedule.html", "a"],
+    ["2027-02-01", "Virginia retail applications open", "Up to 350 adult-use licenses. First real new East Coast market in years.", "intel/2027-marijuana-legalization-map.html", "g"],
+    ["2027-02-15", "Pennsylvania budget address", "Shapiro's February budget. If legalization isn't in it, it's probably not a 2027 event. Date approximate.", "intel/2027-marijuana-legalization-map.html", "g"],
+    ["2027-03-01", "IRS Notice 2027-6 comments due", "Docket IRS-2026-0760. Watch for pushback on the split-business rule.", "intel/irs-280e-split-schedule.html", "a"],
+    ["2027-06-30", "Pennsylvania budget deadline", "The legalization vehicle, if there is one.", "intel/2027-marijuana-legalization-map.html", "g"],
+    ["2027-07-01", "Virginia adult-use sales begin", "Licensed retail opens statewide.", "intel/2027-marijuana-legalization-map.html", "g"],
+  ];
+  const todayIso = now.toISOString().slice(0, 10);
+  const up = CAL.filter((c) => c[0] >= todayIso);
+  const days = up.length ? Math.ceil((new Date(up[0][0] + "T12:00:00Z") - now) / 864e5) : null;
+  $("#calNext").textContent = days != null ? `Next in ${days} day${days === 1 ? "" : "s"}` : "";
+  $("#cal").innerHTML = up.map(([dt, t, p, href, c]) => { const x = new Date(dt + "T12:00:00Z"); return `<li><div class="d"><span>${x.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }).toUpperCase()}</span><b>${x.getUTCDate()}</b></div><div><a href="/${href}" class="hover:text-emerald-300"><h5>${esc(t)}</h5></a><p>${esc(p)}</p></div></li>`; }).join("");
 
-    document.querySelectorAll(".remove-watch").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const symbol = btn.dataset.symbol;
-        await sb.from("watchlist")
-          .delete()
-          .eq("user_id", currentUser.id)
-          .eq("symbol", symbol);
+  // saved
+  const titles = Object.fromEntries(articles.map((a) => [a.href, a]));
+  const loadSaved = async () => {
+    const { data } = await sb.from("saved_articles").select("article_slug, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20);
+    const rows = data || [];
+    $("#savedCount").textContent = rows.length ? `${rows.length} saved` : "";
+    $("#savedBody").innerHTML = rows.length ? rows.map((r) => { const a = titles[r.article_slug] || { title: r.article_slug, image: "/images/og-default.jpg", category: "" }; return `<div class="flex items-center gap-2"><a href="/${esc(r.article_slug)}" class="acard flex-1"><img src="${esc(a.image || "/intel/media/dea/hero.jpg")}" alt="" loading="lazy"><div><div class="k">${esc(a.kicker || a.category || "")}</div><h4>${esc(a.title)}</h4></div></a><button class="x-btn" data-unsave="${esc(r.article_slug)}" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button></div>`; }).join("")
+      : `<div class="wl-empty"><i class="fa-regular fa-bookmark text-2xl text-[#2A3853] mb-2 block"></i>Hit <b class="text-white">Save</b> on any article and it lands here.${latest[0] ? `<a href="/${esc(latest[0].href)}" class="acard text-left mt-4"><img src="${esc(latest[0].image)}" alt=""><div><div class="k">Start here</div><h4>${esc(latest[0].title)}</h4></div></a>` : ""}</div>`;
+  };
+  $("#savedBody").onclick = async (e) => { const b = e.target.closest("[data-unsave]"); if (!b) return; await sb.from("saved_articles").delete().eq("user_id", user.id).eq("article_slug", b.dataset.unsave); toast("Removed from saved"); loadSaved(); };
+  loadSaved();
 
-        loadWatchlist();
-      });
-    });
-  }
-
-  async function loadSavedArticles() {
-    if (!currentUser) return;
-
-    const { data, error } = await sb
-      .from("saved_articles")
-      .select("article_slug, created_at")
-      .eq("user_id", currentUser.id)
-      .order("created_at", { ascending: false })
-      .limit(25);
-
-    if (error) {
-      savedEl.innerHTML = `<li class="text-red-300">${esc(error.message)}</li>`;
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      savedEl.innerHTML = `<li class="text-gray-400">No saved articles yet.</li>`;
-      return;
-    }
-
-    let titles = {};
-    try {
-      const idx = await fetch("/intel/articles.json").then(r => r.json());
-      idx.forEach(a => { titles[a.href] = a.title; });
-    } catch (_) {}
-
-    savedEl.innerHTML = data.map(row => `
-      <li class="flex items-center justify-between gap-3">
-        <a class="text-emerald-300 hover:text-emerald-200 underline"
-           href="/${esc(row.article_slug)}">${esc(titles[row.article_slug] || row.article_slug)}</a>
-        <button class="remove-article text-xs text-red-300 hover:text-red-200"
-                data-slug="${esc(row.article_slug)}">
-          Remove
-        </button>
-      </li>
-    `).join("");
-
-    document.querySelectorAll(".remove-article").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const slug = btn.dataset.slug;
-        await sb.from("saved_articles")
-          .delete()
-          .eq("user_id", currentUser.id)
-          .eq("article_slug", slug);
-
-        loadSavedArticles();
-      });
-    });
-  }
-
-  async function addToWatchlist() {
-    if (!currentUser) return;
-
-    const raw = watchSymbolEl.value.trim().toUpperCase();
-    if (!raw) return;
-
-    addWatchBtn.disabled = true;
-    addWatchBtn.style.opacity = "0.75";
-
-    const { error } = await sb.from("watchlist").insert({
-      user_id: currentUser.id,
-      symbol: raw
-    });
-
-    addWatchBtn.disabled = false;
-    addWatchBtn.style.opacity = "1";
-
-    if (error) {
-      alert(error.message);
-      return;
-    }
-
-    watchSymbolEl.value = "";
-    loadWatchlist();
-  }
-
-  addWatchBtn.addEventListener("click", addToWatchlist);
-  watchSymbolEl.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") addToWatchlist();
-  });
-
-  document.getElementById("logoutBtn").addEventListener("click", async () => {
-    await sb.auth.signOut();
-    window.location.href = "index.html";
-  });
-
-  (async function init() {
-    const user = await requireUser();
-    if (!user) return;
-
-    await loadWatchlist();
-    await loadSavedArticles();
-  })();
+  // sidebar scrollspy + keyboard
+  const links = [...document.querySelectorAll(".side a.nav[href^='#']")];
+  const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  const spy = () => { let k = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 160) k = i; }); links.forEach((a, i) => a.classList.toggle("on", i === k)); };
+  addEventListener("scroll", spy, { passive: true }); spy();
+  addEventListener("keydown", (e) => { if (e.target.closest("input,textarea") || e.metaKey || e.ctrlKey || e.altKey) return; const i = +e.key - 1; if (i >= 0 && i < 5 && secs[i]) secs[i].scrollIntoView({ behavior: "smooth" }); if (e.key === "/") { e.preventDefault(); $("#wlIn").focus(); } });
+  if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 50);
+})();
 </script>
-
+<script src="/assets/js/authNav.js"></script>
 </body>
 </html>

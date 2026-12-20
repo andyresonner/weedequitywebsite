@@ -50,19 +50,30 @@ sources:
 - **The policy wins were real.** Medical marijuana moved to Schedule III in April. The IRS gave medical operators a full year of 280E relief. The hemp THC ban sent customers toward licensed stores.
 - **None of it was the win the market had priced.** Adult-use stayed in Schedule I, and a DEA judge recommended keeping it there.
 - **The split was brutal.** Trulieve, which is medical-heavy in Florida, ended roughly flat. Cresco and Glass House lost three-quarters or more.
+- **Our call:** 2026 punished anyone who needed Washington. In 2027, earnings and balance sheets matter more than federal headlines.
 :::
 
 ## A strange anniversary
+
+:::pull right
+Same date, same size drop, a year apart.
+:::
 
 On December 18, 2025, the day Executive Order 14370 was signed, MSOS fell **26.9%**. Investors decided the order promised less than they'd hoped.
 
 On December 18, 2026, the day a DEA judge recommended keeping adult-use marijuana in Schedule I, MSOS fell **25.1%**.
 
-Same date, same size drop, a year apart. In between, Washington delivered more real cannabis reform than in any year since 1970, and the stocks still lost almost half their value. That's the story of 2026.
+In between, Washington delivered more real cannabis reform than in any year since 1970, and the stocks still lost almost half their value. That's the story of 2026.
 
 :::figure wide /intel/media/review/msos-2026.svg
 alt: Line chart of MSOS month-end closes in 2026, rising to about $5 after April and falling to $2.66 in December
 caption: MSOS rallied on the April rescheduling, held near $5 through summer, then slid every month from September.
+:::
+
+:::meme /intel/media/review/meme2.jpg
+top: ME EXPLAINING WHY POT STOCKS ARE "CHEAP NOW"
+bottom: MY WIFE, WHO HEARD THAT AT $5
+alt: A man in a bathrobe excitedly points at a falling chart on his laptop while his wife stares at the camera, unimpressed
 :::
 
 ## The 2026 scorecard
@@ -86,7 +97,17 @@ caption: 2026 price change from the Dec 31, 2025 close through Dec 18, 2026.
 | TLRY | Tilray Brands | −79.4% | Canadian; no US reform upside |
 | GLAS | Glass House Brands | −84.9% | October crash |
 
+:::scribble
+Only two of these went up. Neither needed Washington.
+:::
+
 Look at who held up: the companies with the least exposure to the adult-use federal question (Cronos), or the most exposure to medical (Trulieve). The more a company depended on adult-use reform, the worse its year.
+
+:::gif a52Oe80aNe9nfJwDBZ
+ratio: 75
+alt: Cartoon man tumbling down a falling red stock chart
+caption: Holding Glass House from January to December.
+:::
 
 ## The 12 moments that moved the stocks
 
@@ -103,16 +124,21 @@ Look at who held up: the companies with the least exposure to the adult-use fede
 11. **December 11: the hemp THC cap takes effect.** It's a potential tailwind for licensed stores, [as we explained here](/intel/hemp-thc-ban-dispensary-tailwind.html).
 12. **December 18: the double headline.** A DEA judge recommended keeping adult-use in Schedule I. MSOS fell 25%. The same day, the IRS released [Notice 2027-6](/intel/irs-280e-split-schedule.html), with real 280E relief for medical operators. The market only heard the first story.
 
-:::figure cartoon /intel/media/review/cartoon.jpg
+## Three lessons from 2026
+
+:::figure cartoon-left /intel/media/review/cartoon.jpg
 alt: Editorial cartoon: on Christmas morning a cannabis leaf in pajamas opens a huge gift box to find smaller and smaller boxes, while a smiling official in a Santa hat looks on
 caption: Rescheduling, 2026 edition: a big box with something smaller inside.
 :::
 
-## Three lessons from 2026
-
 **1. Partial reform gets priced as failure.** The market wanted a single event: all marijuana in Schedule III, 280E gone. It got medical rescheduling, a narrow tax notice and a judge's no. Each was progress. Each was smaller than the price assumed.
 
 **2. Medical exposure was the best hedge.** Trulieve's Florida business is medical by law. Under the April rule, that's Schedule III. Under the IRS notice, it's outside 280E for the full year if the DEA registration is complete. Medical-heavy operators got the most out of the year's reform.
+
+:::stat right
+value: 5.75 → 2.66
+label: MSOS from its June 8 high to the Dec 18 close
+:::
 
 **3. Balance sheets decided who survived.** The insolvencies and the Glass House collapse came from companies that needed capital in a market that wouldn't provide it. Revenue at the big operators was stable. Debt is what decided who was still standing.
 
@@ -138,6 +164,12 @@ For the state-by-state picture, read our [2027 legalization map](/intel/2027-mar
 :::
 
 ## Our take
+
+:::hottake The take nobody wants to hear
+2026 wasn't a failed reform year. It was a failed valuation year.
+
+Washington delivered more cannabis reform than in any year since 1970: medical rescheduling, real 280E relief and a federal hemp crackdown that helps licensed stores. Investors lost almost half their money anyway, because they had bought the stocks for the reform they wanted, not the one they were likely to get. That's not a policy failure. It's an expectations failure.
+:::
 
 2026 proved that cannabis stocks still trade on the federal binary, even when the binary isn't binary any more. That's the opportunity for 2027. The market is pricing adult-use rescheduling close to zero. The medical-heavy, well-funded operators already have Schedule III status and 280E relief built into 2026 results that haven't been reported yet. When those Q4 numbers arrive, the gap between how these businesses are actually taxed and how they're valued will be easier to see.
 

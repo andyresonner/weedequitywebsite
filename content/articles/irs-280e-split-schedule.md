@@ -40,6 +40,7 @@ sources:
 - **Mixed operators get nothing, unless they move fast.** A single business that sells both medical and adult-use cannabis is **fully** subject to 280E. The way out is to establish a **separate Schedule III business by January 31, 2027**, or by the end of the tax year if that is later.
 - **There's a catch on registration.** The notice describes the covered medical licenses as ones "held by an entity that has completed" DEA registration.
 - **No look-back.** Earlier tax years, including those under audit or in litigation, are not affected.
+- **Our call:** Most dual-market MSOs won't build a split that survives an IRS challenge in six weeks. Medical-heavy operators with finished DEA registrations are the clean winners of this notice.
 :::
 
 ## What 280E is, and why this notice matters
@@ -64,6 +65,10 @@ The same treatment covers any following tax year that begins before February 1, 
 
 This is the core of the notice. If a single trade or business includes both authorized Schedule III medical sales and Schedule I activity (adult-use sales, in practice), it's a "schedule I/II" business. In that case 280E "disallows deductions and credits for all amounts paid or incurred in carrying on that trade or business." **All** of them, including the costs tied to medical sales.
 
+:::pull left
+All of them, including the costs tied to medical sales.
+:::
+
 That follows the Tax Court's long-standing approach. In the 2018 *Harborside* decision, which a federal appeals court upheld in 2021, the court held that 280E reaches an entire trade or business if any part of it is trafficking.
 
 ### 3. The escape hatch: split by January 31
@@ -75,11 +80,22 @@ caption: Six weeks to cut one business into two, with the taxman holding the sto
 
 A mixed operator can still get relief. To do it, it has to take steps that establish a **separate** Schedule III trade or business on or before the later of two dates: the last day of its Transition Year, or **January 31, 2027**. If it does that, keeps the separate business going, and follows the allocation rules, it can treat the new business as having existed since the start of 2026.
 
+:::stat left
+value: ~6 wks
+label: From the notice to the Jan 31 deadline for a mixed operator to split its business in two
+:::
+
 The allocation rules are strict:
 
 - **Sales and cost of goods** have to be assigned transaction by transaction: was this sale medical or adult-use?
 - **Everything else** has to be split by a "reasonable method" applied consistently. That means a cause-and-effect link between each cost and the business it serves. The notice cites a 2007 case where the court accepted an allocation based on headcount and floor space.
 - **Records:** books and records have to back up every allocation.
+
+:::gif UeT0nnRnkuaUo
+ratio: 66.4
+alt: Woman squinting in confusion as math equations float around her
+caption: Every cannabis CFO reading the allocation rules.
+:::
 
 Whether two operations count as "separate" depends on the facts. The notice points to the Tax Court's nine *Tobin* factors. Among them: whether the businesses share a location, management, an accountant, and books and records. As Foley Hoag points out, the notice doesn't say whether a separate legal entity is required, or whether separate books and operations inside one company are enough.
 
@@ -107,7 +123,11 @@ alt: A man buried up to his neck in a mountain of paper receipts holds up a calc
 
 ## The registration catch
 
-The DEA rule itself describes the Schedule III category in terms of marijuana "subject to a state-issued license" for medical use. The IRS notice goes further. It describes those licenses as ones "held by an entity that has completed the federal Drug Enforcement Administration (DEA) registration process." Foley Hoag reads that as a condition the scheduling language doesn't contain. Before the notice came out, Maryland's cannabis regulator told businesses the tax benefit was expected to apply whether or not they pursued DEA registration. The notice appears to say otherwise.
+The DEA rule itself describes the Schedule III category in terms of marijuana "subject to a state-issued license" for medical use. :::scribble
+This is the sentence the lawyers will fight over.
+:::
+
+The IRS notice goes further. It describes those licenses as ones "held by an entity that has completed the federal Drug Enforcement Administration (DEA) registration process." Foley Hoag reads that as a condition the scheduling language doesn't contain. Before the notice came out, Maryland's cannabis regulator told businesses the tax benefit was expected to apply whether or not they pursued DEA registration. The notice appears to say otherwise.
 
 That matters because, as WeedPress has reported, the DEA's public list of medical marijuana "timely applicants" is a list of pending applications, not finished registrations. Foley Hoag also writes that, based on recent DEA show-cause orders, it "does not appear" the DEA is currently willing to register businesses in states that allow both medical and adult-use. If that holds, dual-market operators could split their businesses on paper and still fall short on registration.
 
@@ -122,9 +142,15 @@ Watch for clarifying guidance, or for the issue to come up in the comments due *
 
 Section 4.02 of the notice is blunt. The Final Order "does not affect the treatment of earlier taxable years, including any earlier taxable years currently in litigation, Appeals, or under examination."
 
-For investors, this is the line to remember. In recent years some operators took the position that 280E didn't apply to them and stopped paying the tax, carrying large uncertain tax liabilities instead. The notice gives those pre-2026 years no cover. If a company you own has been booking reserves on that basis, check its next filing to see how it accounts for this.
+For investors, this is the line to remember: ==the notice gives pre-2026 tax positions no cover at all.== In recent years some operators took the position that 280E didn't apply to them and stopped paying the tax, carrying large uncertain tax liabilities instead. The notice gives those pre-2026 years no cover. If a company you own has been booking reserves on that basis, check its next filing to see how it accounts for this.
 
 ## What to watch in Q4 earnings
+
+:::meme /intel/media/irs/meme2.jpg
+top: SPLIT THE BUSINESS IN SIX WEEKS
+bottom: OR PAY 280E ON ALL OF IT
+alt: A sweating accountant hesitates over a row of big red buttons
+:::
 
 :::watch Questions for every MSO earnings call in early 2027
 - **Did you complete DEA registration,** and in which states?
@@ -134,6 +160,12 @@ For investors, this is the line to remember. In recent years some operators took
 :::
 
 ## Our take
+
+:::hottake The take nobody wants to hear
+A lot of "separate Schedule III businesses" set up this January will be separate on paper only.
+
+Same buildings, same managers, same accountant, new LLC. The IRS has already told you which test it will use, the nine *Tobin* factors, and a rushed restructuring fails most of them. Operators that announce a split in their Q4 results without changing how the business actually runs are setting up their next fight with the IRS, not ending this one. Ask how it's separated, not just whether it is.
+:::
 
 Friday's selloff priced in a lower chance that adult-use reform arrives soon. It didn't price in the fact that the IRS, the same day, handed real 2026 tax relief to medical-heavy operators and set a hard deadline for everyone else. Over the next six weeks the industry will split into two groups: operators that can show they separated in time, and operators that pay 280E on everything for another year.
 

@@ -16,8 +16,8 @@
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Chart.js Library -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/assets/css/terminal.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 
     <style>
         /* Base styles from main site */
@@ -62,7 +62,7 @@
             <div class="hidden md:flex items-center space-x-8">
                 <a href="market-intel.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Market Intel</a>
                 <a href="#research" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Deep Dives</a>
-                <a href="weq50.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">WEQ50 Index</a>
+                <a href="weq.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">WEQ20 Index</a>
 
                 <!-- Auth links -->
                 <a id="navLogin" href="login.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Login</a>
@@ -80,7 +80,7 @@
         <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-3">
             <a href="market-intel.html" class="block text-gray-300 hover:text-white transition-colors">Market Intel</a>
             <a href="#research" class="block text-gray-300 hover:text-white transition-colors">Deep Dives</a>
-            <a href="weq50.html" class="block text-gray-300 hover:text-white transition-colors">WEQ50 Index</a>
+            <a href="weq.html" class="block text-gray-300 hover:text-white transition-colors">WEQ20 Index</a>
 
             <!-- Mobile auth -->
             <a id="navLoginMobile" href="login.html" class="block text-gray-300 hover:text-white transition-colors">Login</a>
@@ -191,24 +191,27 @@
             </div>
         </section>
         
-        <!-- WEQ50 Index Section -->
-        <section id="weq50" class="py-24 bg-light">
-             <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="font-display text-4xl md:text-5xl font-bold">The <span class="accent-green-text">WEQ50</span> Index</h2>
-                    <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Our proprietary index tracking the 50 most influential cannabis companies globally. The true pulse of the market.</p>
+        <!-- WEQ20 Index Section -->
+        <section id="weq20" class="py-24 bg-light">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <span class="text-xs font-bold uppercase tracking-[.2em] text-emerald-400">The benchmark</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mt-2">The <span class="accent-green-text">WEQ20</span> Index</h2>
+                    <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Twenty cannabis stocks. Equal weight. Rebalanced daily. Base 1,000 on the last close of 2025, so the number is the sector's real 2026 report card.</p>
                 </div>
-                <a href="weq50.html" class="block bg-gray-900 p-8 rounded-lg max-w-5xl mx-auto group hover:border-emerald-500 border border-transparent transition-colors">
-                    <div class="flex justify-between items-baseline">
-                        <h3 class="font-display text-3xl font-bold">WEQ50</h3>
-                        <div class="text-right">
-                           <p id="homepageIndexValue" class="text-4xl font-bold text-emerald-400">1,204.77</p>
-                           <p id="homepageIndexChange" class="text-red-500 font-semibold">-12.31 (-1.01%) Today</p>
+                <a href="weq.html" class="block bg-[#0A0F1A] p-6 md:p-8 rounded-2xl max-w-5xl mx-auto group border border-[#1F2A3F] hover:border-emerald-500/60 transition-colors">
+                    <div class="flex flex-wrap justify-between items-end gap-4">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-[.18em] text-gray-500" id="hpAsOf">WEQ20 · loading</div>
+                            <p id="homepageIndexValue" class="text-5xl md:text-6xl font-extrabold mt-2" style="font-family:'JetBrains Mono',monospace;letter-spacing:-.04em">—</p>
+                        </div>
+                        <div class="text-right" style="font-family:'JetBrains Mono',monospace">
+                            <p id="homepageIndexChange" class="text-lg font-bold">&nbsp;</p>
+                            <p id="homepageIndexYtd" class="text-sm text-gray-400">&nbsp;</p>
                         </div>
                     </div>
-                     <div class="mt-8 h-64 w-full bg-gray-800 rounded-md relative">
-                        <canvas id="homepageChart"></canvas>
-                    </div>
+                    <div class="mt-6 w-full" id="homepageChart" style="height:260px"></div>
+                    <div class="mt-4 flex justify-between text-sm text-gray-400"><span><i class="inline-block w-3 h-[3px] bg-emerald-400 align-middle mr-1.5"></i>WEQ20 <i class="inline-block w-3 h-[3px] bg-violet-500 align-middle ml-4 mr-1.5"></i>MSOS, rebased</span><span class="text-emerald-400 font-semibold group-hover:translate-x-1 transition-transform">Holdings, heatmap &amp; methodology →</span></div>
                 </a>
             </div>
         </section>
@@ -245,7 +248,7 @@
                     <ul class="space-y-2 text-sm">
                         <li><a href="#intel" class="text-gray-400 hover:text-white">Market Intel</a></li>
                         <li><a href="#research" class="text-gray-400 hover:text-white">Deep Dives</a></li>
-                        <li><a href="weq50.html" class="text-gray-400 hover:text-white">WEQ50 Index</a></li>
+                        <li><a href="weq.html" class="text-gray-400 hover:text-white">WEQ20 Index</a></li>
                         <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
                     </ul>
                 </div>
@@ -274,6 +277,7 @@
     <script src="assets/js/supabaseClient.js"></script>
     <script src="assets/js/authNav.js"></script>
     <script src="assets/js/subscribe.js"></script>
+    <script src="/assets/js/weqkit.js"></script>
 
     <script>
         // --- MOBILE MENU SCRIPT ---
@@ -283,60 +287,24 @@
             mobileMenu.classList.toggle('hidden');
         });
 
-        // --- HOMEPAGE CHART SCRIPT ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const ctx = document.getElementById('homepageChart')?.getContext('2d');
-            if (!ctx) return;
-
-            // --- We use the last 7 days of data for the homepage mini-chart ---
-            const chartData = [1200, 1195, 1202, 1210, 1217, 1204.77];
-            
-            const indexValueEl = document.getElementById('homepageIndexValue');
-            const indexChangeEl = document.getElementById('homepageIndexChange');
-
-            const currentValue = chartData[chartData.length - 1];
-            const prevValue = chartData[chartData.length - 2];
-            const change = currentValue - prevValue;
-            const percentChange = (change / prevValue) * 100;
-
-            indexValueEl.textContent = currentValue.toFixed(2);
-            indexChangeEl.textContent = `${change.toFixed(2)} (${percentChange.toFixed(2)}%) Today`;
-            indexChangeEl.classList.toggle('text-green-500', change >= 0);
-            indexChangeEl.classList.toggle('text-red-500', change < 0);
-
-            const gradient = ctx.createLinearGradient(0, 0, 0, 250);
-            gradient.addColorStop(0, 'rgba(52, 211, 153, 0.3)');
-            gradient.addColorStop(1, 'rgba(52, 211, 153, 0)');
-
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: Array(chartData.length).fill(''),
-                    datasets: [{
-                        label: 'WEQ50 Index',
-                        data: chartData,
-                        borderColor: 'rgb(52, 211, 153)',
-                        backgroundColor: gradient,
-                        borderWidth: 2,
-                        pointRadius: 0,
-                        tension: 0.4,
-                        fill: true,
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: { enabled: false }
-                    },
-                    scales: {
-                        y: { display: false },
-                        x: { display: false }
-                    }
-                }
-            });
-        });
+        // --- HOMEPAGE WEQ20 WIDGET ---
+        (async () => {
+            const W = window.WEQ; if (!W) return;
+            const d = await W.load();
+            const st = W.sliceRange(d, "YTD"), dates = d.dates.slice(st), b = d.benchmark.series;
+            const n = d.index.length, pts = d.index[n - 1] - d.index[n - 2];
+            document.getElementById('hpAsOf').textContent = 'WEQ20 · close of ' + W.fmtDate(d.asOf);
+            document.getElementById('homepageIndexValue').textContent = W.lvl(d.level);
+            const ch = document.getElementById('homepageIndexChange');
+            ch.textContent = (pts >= 0 ? '▲ ' : '▼ ') + Math.abs(pts).toFixed(2) + ' (' + W.pct(d.d1) + ') last session';
+            ch.className = 'text-lg font-bold ' + W.dir(d.d1);
+            ch.style.color = d.d1 >= 0 ? '#34D399' : '#F87171';
+            const msos = b ? (b[n - 1] / d.base - 1) * 100 : null;
+            document.getElementById('homepageIndexYtd').innerHTML = 'YTD <b style="color:' + (d.ytd >= 0 ? '#34D399' : '#F87171') + '">' + W.pct(d.ytd, 1) + '</b> · MSOS ' + W.pct(msos, 1);
+            const series = [{ name: 'WEQ20', values: d.index.slice(st), color: '#34D399', fill: true, width: 2.2 }];
+            if (b) series.push({ name: 'MSOS', values: b.slice(st), color: '#8B5CF6', width: 1.5 });
+            W.lineChart(document.getElementById('homepageChart'), { dates, series, height: 260, fmt: (v) => v.toFixed(0), baseLine: 1000 });
+        })();
     </script>
 
 </body>

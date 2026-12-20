@@ -70,6 +70,7 @@ function inline(s) {
   out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   out = out.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
   out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  out = out.replace(/==([^=]+)==/g, '<mark class="hl">$1</mark>');
   return out;
 }
 
@@ -78,6 +79,13 @@ function inline(s) {
 //   :::meme /path.jpg                                  (lines: top:, bottom:, alt:)
 //   :::signup [headline]                               newsletter box
 //   :::chart                                           the article's data graphic
+//   :::figure cartoon-left|side-left ...               same, floated left and tilted the other way
+//   :::pull [left|right]                               pull quote that breaks the column (lines: text, optional "cite: ...")
+//   :::stat [left|right]                               giant number (lines: value:, label:)
+//   :::scribble                                        handwritten margin note (lines: text)
+//   :::gif <giphy-id | /path.mp4 | /path.gif>          reaction GIF (lines: caption:, alt:)
+//   :::hottake Title                                   contrarian-take box (markdown inside)
+//   ==text==                                           highlighter marker
 const CURRENT = { article: null };
 function kv(lines) {
   const o = {};
@@ -97,12 +105,34 @@ function mediaBlock(name, args, inner) {
   ${cap}
 </figure>`;
     }
-    return `<figure class="fig fig-${layout}"><img src="${src}" alt="${esc(o.alt || "")}" loading="lazy">${layout === "cartoon" ? `<span class="fig-tag">WEQ Editorial Cartoon</span>` : ""}${cap}</figure>`;
+    const cls = layout.replace(/-left$/, " fig-left").replace(/^/, "fig-");
+    return `<figure class="fig ${cls}"><img src="${src}" alt="${esc(o.alt || "")}" loading="lazy">${cap}</figure>`;
   }
   if (name === "meme") {
     return `<figure class="fig fig-meme"><div class="meme"><img src="${args.trim()}" alt="${esc(o.alt || "")}" loading="lazy">${o.top ? `<span class="meme-t">${esc(o.top)}</span>` : ""}${o.bottom ? `<span class="meme-b">${esc(o.bottom)}</span>` : ""}</div>${o.caption ? `<figcaption>${inline(o.caption)}</figcaption>` : ""}</figure>`;
   }
   if (name === "signup") return signupBox(args || "Get the WEQ Weekly");
+  if (name === "pull") {
+    const side = /right/.test(args) ? "right" : "left";
+    const text = inner.filter((l) => l.trim() && !/^cite:/i.test(l.trim())).join(" ").trim();
+    return `<aside class="pull pull-${side}"><p>${inline(text)}</p>${o.cite ? `<cite>${inline(o.cite)}</cite>` : ""}</aside>`;
+  }
+  if (name === "stat") {
+    const side = /left/.test(args) ? "left" : "right";
+    return `<aside class="bigstat bigstat-${side}"><div class="v">${esc(o.value || "")}</div><div class="l">${inline(o.label || "")}</div></aside>`;
+  }
+  if (name === "scribble") {
+    return `<aside class="scribble">${inline(inner.join(" ").trim())}</aside>`;
+  }
+  if (name === "gif") {
+    const src = args.trim();
+    const cap = o.caption ? `<figcaption>${inline(o.caption)}</figcaption>` : "";
+    if (/\.(mp4|webm)$/i.test(src)) return `<figure class="fig fig-gif"><video src="${src}" autoplay muted loop playsinline preload="none" aria-label="${esc(o.alt || "")}"></video>${cap}</figure>`;
+    if (/\.(gif|webp)$/i.test(src)) return `<figure class="fig fig-gif"><img src="${src}" alt="${esc(o.alt || "")}" loading="lazy">${cap}</figure>`;
+    // Giphy id: play Giphy's MP4 rendition (lighter and more reliable than the iframe embed), credited to GIPHY
+    const credit = ` <a class="credit" href="https://giphy.com/gifs/${esc(src)}" target="_blank" rel="noopener">via GIPHY</a>`;
+    return `<figure class="fig fig-gif"><video src="https://media.giphy.com/media/${esc(src)}/giphy.mp4" autoplay muted loop playsinline preload="metadata" aria-label="${esc(o.alt || "Reaction GIF")}"></video><figcaption>${o.caption ? inline(o.caption) : ""}${credit}</figcaption></figure>`;
+  }
   if (name === "chart") {
     const a = CURRENT.article;
     return `<figure class="fig fig-wide fig-data"><img src="/intel/img/${a.slug}.svg" alt="${esc(a.hero_alt || a.title)}" loading="lazy">${o.caption ? `<figcaption>${inline(o.caption)}</figcaption>` : ""}</figure>`;
@@ -290,7 +320,7 @@ const NAV = (active = "") => `
             <div class="hidden md:flex items-center space-x-8">
                 <a href="/market-intel.html" class="text-sm ${active === "intel" ? "font-bold text-emerald-400" : "font-medium text-gray-300"} hover:text-white transition-colors">Market Intel</a>
                 <a href="/index.html#research" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Deep Dives</a>
-                <a href="/weq50.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">WEQ50 Index</a>
+                <a href="/weq.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">WEQ20 Index</a>
                 <a id="navLogin" href="/login.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Login</a>
                 <button id="navLogout" class="hidden text-sm font-medium text-gray-300 hover:text-white transition-colors">Logout</button>
                 <a href="/login.html?mode=signup" class="bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-2 px-5 rounded-md transition-colors text-sm">JOIN FREE</a>
@@ -313,7 +343,7 @@ const FOOTER = `
                     <ul class="space-y-2 text-sm">
                         <li><a href="/market-intel.html" class="text-gray-400 hover:text-white">Market Intel</a></li>
                         <li><a href="/index.html#research" class="text-gray-400 hover:text-white">Deep Dives</a></li>
-                        <li><a href="/weq50.html" class="text-gray-400 hover:text-white">WEQ50 Index</a></li>
+                        <li><a href="/weq.html" class="text-gray-400 hover:text-white">WEQ20 Index</a></li>
                         <li><a href="/feed.xml" class="text-gray-400 hover:text-white">RSS</a></li>
                     </ul>
                 </div>
@@ -596,7 +626,7 @@ ${articles.map((a) => `<item><title>${esc(a.title)}</title><link>${SITE}${a.href
   fs.writeFileSync(path.join(ROOT, "feed.xml"), rss);
 
   // Sitemap
-  const pages = ["", "market-intel.html", "weq50.html", "report-rescheduling.html", "report-ancillary.html", "article-florida.html"];
+  const pages = ["", "market-intel.html", "weq.html", "report-rescheduling.html", "report-ancillary.html", "article-florida.html"];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join("\n")}
