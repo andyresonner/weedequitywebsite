@@ -154,6 +154,31 @@
     @media (prefers-reduced-motion: reduce) {
       .grid-bg, .ticker, .blob { animation: none !important; }
     }
+
+    /* --- auth card states --- */
+    .field {
+      margin-top: .25rem; width: 100%; padding: .75rem; border-radius: .5rem;
+      background: rgba(17,24,39,.6); border: 1px solid #374151; color: var(--text-main);
+    }
+    .field:focus { outline: none; border-color: transparent; box-shadow: 0 0 0 2px #10b981; }
+    .tab { color: #d1d5db; transition: background .15s ease, color .15s ease; }
+    .tab-active { background: #1f2937; color: #fff; border: 1px solid #374151; }
+    .btn-primary:disabled { opacity: .7; cursor: wait; transform: none; }
+    .alert { border-radius: .6rem; padding: .75rem .9rem; font-size: .875rem; line-height: 1.35rem; border: 1px solid; }
+    .alert-error { background: rgba(127,29,29,.35); border-color: rgba(248,113,113,.45); color: #fecaca; }
+    .alert-info { background: rgba(30,58,138,.30); border-color: rgba(96,165,250,.40); color: #dbeafe; }
+    .alert-success { background: rgba(6,78,59,.40); border-color: rgba(52,211,153,.45); color: #d1fae5; }
+    .spinner { width: 16px; height: 16px; border-radius: 9999px; border: 2px solid rgba(0,0,0,.25); border-top-color: rgba(0,0,0,.85); animation: spin .7s linear infinite; }
+    #viewChecking .spinner { border-color: rgba(255,255,255,.2); border-top-color: rgba(255,255,255,.8); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .icon-circle { width: 64px; height: 64px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 28px;
+      background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.45); color: #c4b5fd; }
+    .icon-circle.success { background: rgba(52,211,153,.15); border-color: rgba(52,211,153,.5); color: var(--accent-green); animation: pop .35s ease-out; }
+    @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .progress { height: 4px; border-radius: 9999px; background: rgba(55,65,81,.8); overflow: hidden; }
+    .progress > div { height: 100%; width: 0; background: var(--accent-green); }
+    .fade-in { animation: fadeIn .22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 
@@ -199,47 +224,104 @@
       </section>
 
       <!-- Right: auth card -->
-      <section class="card rounded-2xl p-8">
-        <div class="flex items-center justify-between">
-          <h2 class="font-display text-2xl font-bold">Sign in</h2>
-          <div class="text-xs text-gray-400">
-            <span id="modeLabel">Existing user</span>
-          </div>
+      <section class="card rounded-2xl p-8 relative overflow-hidden" aria-live="polite">
+
+        <!-- Checking session (brief) -->
+        <div id="viewChecking" class="view py-10 text-center text-gray-400 text-sm">
+          <span class="spinner inline-block align-middle mr-2"></span> Loading…
         </div>
 
-        <!-- Mode toggle -->
-        <div class="mt-5 grid grid-cols-2 bg-gray-900/50 rounded-xl p-1 border border-gray-700">
-          <button id="modeLogin" class="py-2 rounded-lg text-sm font-semibold">Log in</button>
-          <button id="modeSignup" class="py-2 rounded-lg text-sm font-semibold text-gray-300">Sign up</button>
-        </div>
-
-        <div class="mt-6 space-y-4">
-          <div>
-            <label class="text-sm text-gray-300">Email</label>
-            <input id="email" type="email" class="mt-1 w-full p-3 rounded-lg bg-gray-900/60 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="you@domain.com" />
+        <!-- Log in / Sign up -->
+        <div id="viewAuth" class="view hidden">
+          <div class="flex items-center justify-between">
+            <h2 id="authTitle" class="font-display text-2xl font-bold">Welcome back</h2>
           </div>
-          <div>
-            <label class="text-sm text-gray-300">Password</label>
-            <input id="password" type="password" class="mt-1 w-full p-3 rounded-lg bg-gray-900/60 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="••••••••" />
-            <div id="forgotRow" class="mt-2 text-right">
-              <button id="forgotBtn" type="button" class="link text-xs font-semibold">Forgot password?</button>
+          <p id="authSub" class="mt-1 text-sm text-gray-400">Log in to your watchlists and saved research.</p>
+
+          <div class="mt-5 grid grid-cols-2 bg-gray-900/50 rounded-xl p-1 border border-gray-700" role="tablist">
+            <button id="modeLogin" type="button" role="tab" class="tab py-2 rounded-lg text-sm font-semibold">Log in</button>
+            <button id="modeSignup" type="button" role="tab" class="tab py-2 rounded-lg text-sm font-semibold">Sign up</button>
+          </div>
+
+          <div id="authAlert" class="alert hidden mt-5" role="alert"></div>
+
+          <form id="authForm" class="mt-5 space-y-4" novalidate>
+            <div>
+              <label for="email" class="text-sm text-gray-300">Email</label>
+              <input id="email" type="email" autocomplete="email" required class="field" placeholder="you@domain.com" />
             </div>
-          </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="password" class="text-sm text-gray-300">Password</label>
+                <button id="forgotBtn" type="button" class="link text-xs font-semibold">Forgot password?</button>
+              </div>
+              <div class="relative">
+                <input id="password" type="password" autocomplete="current-password" required minlength="6" class="field pr-16" placeholder="••••••••" />
+                <button id="togglePw" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 mt-0.5 text-xs font-semibold text-gray-400 hover:text-white">Show</button>
+              </div>
+              <p id="pwHint" class="hidden mt-1 text-xs text-gray-500">At least 6 characters.</p>
+            </div>
 
-          <button id="submitBtn" class="btn-primary w-full py-3 rounded-lg">
-            Continue
-          </button>
+            <button id="submitBtn" type="submit" class="btn-primary w-full py-3 rounded-lg flex items-center justify-center gap-2">
+              <span class="spinner hidden"></span><span class="label">Log in</span>
+            </button>
+          </form>
 
-          <button id="logoutBtn" class="w-full py-3 rounded-lg border border-gray-700 hover:border-gray-500 transition-colors text-gray-200">
-            Log out
-          </button>
-
-          <div id="status" class="text-sm text-gray-300"></div>
+          <p id="switchLine" class="mt-5 text-sm text-gray-400 text-center"></p>
         </div>
 
-        <p class="mt-6 text-xs text-gray-400">
-          By continuing, you agree this is not financial advice. Your account is secured via Supabase.
-        </p>
+        <!-- Forgot password -->
+        <div id="viewForgot" class="view hidden">
+          <button type="button" class="back text-sm text-gray-400 hover:text-white">← Back to log in</button>
+          <h2 class="font-display text-2xl font-bold mt-4">Reset your password</h2>
+          <p class="mt-1 text-sm text-gray-400">Enter your account email and we'll send you a link to choose a new password.</p>
+
+          <div id="forgotAlert" class="alert hidden mt-5" role="alert"></div>
+
+          <form id="forgotForm" class="mt-5 space-y-4" novalidate>
+            <div>
+              <label for="forgotEmail" class="text-sm text-gray-300">Email</label>
+              <input id="forgotEmail" type="email" autocomplete="email" required class="field" placeholder="you@domain.com" />
+            </div>
+            <button id="forgotSubmit" type="submit" class="btn-primary w-full py-3 rounded-lg flex items-center justify-center gap-2">
+              <span class="spinner hidden"></span><span class="label">Send reset link</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Reset email sent -->
+        <div id="viewForgotSent" class="view hidden text-center py-4">
+          <div class="icon-circle mx-auto">✉</div>
+          <h2 class="font-display text-2xl font-bold mt-5">Check your inbox</h2>
+          <p class="mt-2 text-sm text-gray-300">If there's an account for <span id="sentTo" class="font-semibold text-white"></span>, a reset link is on its way. It expires in 1 hour.</p>
+          <p class="mt-2 text-xs text-gray-500">Not there after a minute? Check spam.</p>
+          <div class="mt-6 flex flex-col gap-3">
+            <button type="button" class="back btn-primary w-full py-3 rounded-lg">Back to log in</button>
+            <button id="resendBtn" type="button" class="w-full py-3 rounded-lg border border-gray-700 hover:border-gray-500 text-gray-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed">Resend link</button>
+          </div>
+        </div>
+
+        <!-- Success, then redirect -->
+        <div id="viewSuccess" class="view hidden text-center py-6">
+          <div class="icon-circle mx-auto success">✓</div>
+          <h2 id="successTitle" class="font-display text-2xl font-bold mt-5">You're in</h2>
+          <p id="successSub" class="mt-2 text-sm text-gray-300"></p>
+          <div class="progress mt-6"><div id="progressBar"></div></div>
+          <a id="continueLink" href="dashboard.html" class="link text-sm font-semibold inline-block mt-4">Continue now →</a>
+        </div>
+
+        <!-- Already signed in -->
+        <div id="viewSignedIn" class="view hidden text-center py-4">
+          <div class="icon-circle mx-auto success">✓</div>
+          <h2 class="font-display text-2xl font-bold mt-5">You're signed in</h2>
+          <p class="mt-2 text-sm text-gray-300">as <span id="signedInEmail" class="font-semibold text-white"></span></p>
+          <div class="mt-6 flex flex-col gap-3">
+            <a id="goNext" href="dashboard.html" class="btn-primary w-full py-3 rounded-lg block">Go to dashboard</a>
+            <button id="logoutBtn" type="button" class="w-full py-3 rounded-lg border border-gray-700 hover:border-gray-500 text-gray-200 text-sm">Log out</button>
+          </div>
+        </div>
+
+        <p class="mt-6 text-xs text-gray-500 text-center">Not financial advice. Accounts are secured by Supabase.</p>
       </section>
     </div>
   </main>
@@ -253,95 +335,218 @@
     const sb = window.WE.sb;
     const $ = (id) => document.getElementById(id);
 
-    // --- UI state
-    let mode = "login"; // or "signup"
-    const setMode = (next) => {
-      mode = next;
-      const active = "bg-gray-800 text-white border border-gray-700";
-      const inactive = "text-gray-300";
+    // ---------- where to go after login ----------
+    // Only allow same-site relative paths (prevents open redirects).
+    const params = new URLSearchParams(window.location.search);
+    const rawNext = params.get("next") || "";
+    const nextUrl = /^[a-zA-Z0-9][\w\-./?=&%#]*$/.test(rawNext) && !rawNext.includes("//") ? rawNext : "dashboard.html";
+    const nextLabel = nextUrl.startsWith("dashboard") ? "your dashboard" : "where you left off";
+    $("continueLink").href = nextUrl;
+    $("goNext").href = nextUrl;
+    $("goNext").textContent = nextUrl.startsWith("dashboard") ? "Go to dashboard" : "Continue where you left off";
 
-      $("modeLogin").className = "py-2 rounded-lg text-sm font-semibold " + (mode === "login" ? active : inactive);
-      $("modeSignup").className = "py-2 rounded-lg text-sm font-semibold " + (mode === "signup" ? active : inactive);
-
-      $("modeLabel").textContent = mode === "login" ? "Existing user" : "Create account";
-      $("submitBtn").textContent = mode === "login" ? "Log in" : "Create account";
-      $("forgotRow").style.display = mode === "login" ? "" : "none";
-      $("status").textContent = "";
-    };
-
-    $("modeLogin").onclick = () => setMode("login");
-    $("modeSignup").onclick = () => setMode("signup");
-    setMode("login");
-
-    const setStatus = (msg, isError=false) => {
-      $("status").textContent = msg;
-      $("status").className = "text-sm " + (isError ? "text-red-300" : "text-gray-300");
-    };
-
-    const setLoading = (loading) => {
-      $("submitBtn").disabled = loading;
-      $("submitBtn").style.opacity = loading ? "0.75" : "1";
-      $("submitBtn").textContent = loading ? "Working..." : (mode === "login" ? "Log in" : "Create account");
-    };
-
-    async function refreshUser() {
-      const { data } = await sb.auth.getUser();
-      if (data?.user) {
-        setStatus(`Logged in as ${data.user.email}`);
-      } else {
-        setStatus("Not logged in");
-      }
+    // ---------- views ----------
+    const VIEWS = ["viewChecking", "viewAuth", "viewForgot", "viewForgotSent", "viewSuccess", "viewSignedIn"];
+    function show(id, focusEl) {
+      VIEWS.forEach(v => $(v).classList.toggle("hidden", v !== id));
+      $(id).classList.remove("fade-in"); void $(id).offsetWidth; $(id).classList.add("fade-in");
+      if (focusEl) setTimeout(() => focusEl.focus(), 50);
     }
 
-    $("submitBtn").onclick = async () => {
+    function alertBox(el, kind, html) {
+      if (!kind) { el.className = "alert hidden mt-5"; el.innerHTML = ""; return; }
+      el.className = "alert mt-5 alert-" + kind;
+      el.innerHTML = html;
+    }
+
+    function busy(btn, on, labelWhenBusy) {
+      const label = btn.querySelector(".label");
+      if (on) { btn.dataset.label = label.textContent; label.textContent = labelWhenBusy; }
+      else if (btn.dataset.label) { label.textContent = btn.dataset.label; }
+      btn.querySelector(".spinner").classList.toggle("hidden", !on);
+      btn.disabled = on;
+    }
+
+    const esc = (s) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+    // Turn Supabase errors into plain English.
+    function friendly(err) {
+      const m = (err?.message || "").toLowerCase();
+      if (m.includes("invalid login credentials")) return "That email and password don't match. Try again, or <button type='button' class='link font-semibold' data-action='forgot'>reset your password</button>.";
+      if (m.includes("already registered") || m.includes("already exists")) return "There's already an account with this email. <button type='button' class='link font-semibold' data-action='login'>Log in instead</button>.";
+      if (m.includes("email not confirmed")) return "Please confirm your email first. Check your inbox for the confirmation link.";
+      if (m.includes("password should be") || m.includes("at least 6")) return "Password must be at least 6 characters.";
+      if (m.includes("rate limit") || m.includes("too many") || m.includes("security purposes")) return "Too many attempts. Wait a minute and try again.";
+      if (m.includes("failed to fetch") || m.includes("network")) return "Can't reach the server. Check your connection and try again.";
+      return esc(err?.message || "Something went wrong. Please try again.");
+    }
+
+    // Links inside alerts ("reset your password", "log in instead")
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-action]");
+      if (!a) return;
+      if (a.dataset.action === "forgot") openForgot();
+      if (a.dataset.action === "login") setMode("login", true);
+    });
+
+    // ---------- log in / sign up ----------
+    let mode = "login";
+    function setMode(next, keepEmail) {
+      mode = next;
+      const login = mode === "login";
+      $("modeLogin").classList.toggle("tab-active", login);
+      $("modeSignup").classList.toggle("tab-active", !login);
+      $("modeLogin").setAttribute("aria-selected", login);
+      $("modeSignup").setAttribute("aria-selected", !login);
+      $("authTitle").textContent = login ? "Welcome back" : "Create your account";
+      $("authSub").textContent = login ? "Log in to your watchlists and saved research." : "Free. Save articles, build a watchlist, track the WEQ50.";
+      $("submitBtn").querySelector(".label").textContent = login ? "Log in" : "Create account";
+      $("forgotBtn").classList.toggle("hidden", !login);
+      $("pwHint").classList.toggle("hidden", login);
+      $("password").autocomplete = login ? "current-password" : "new-password";
+      $("switchLine").innerHTML = login
+        ? "New here? <button type='button' class='link font-semibold' data-action-mode='signup'>Create an account</button>"
+        : "Already have an account? <button type='button' class='link font-semibold' data-action-mode='login'>Log in</button>";
+      alertBox($("authAlert"));
+      if (!keepEmail) $("password").value = "";
+      show("viewAuth", $("email").value ? $("password") : $("email"));
+    }
+    $("modeLogin").onclick = () => setMode("login", true);
+    $("modeSignup").onclick = () => setMode("signup", true);
+    $("switchLine").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-action-mode]");
+      if (b) setMode(b.dataset.actionMode, true);
+    });
+
+    $("togglePw").onclick = () => {
+      const pw = $("password");
+      const showing = pw.type === "text";
+      pw.type = showing ? "password" : "text";
+      $("togglePw").textContent = showing ? "Show" : "Hide";
+      pw.focus();
+    };
+
+    $("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
       const email = $("email").value.trim();
       const password = $("password").value;
-      if (!email || !password) return setStatus("Enter email + password.", true);
+      if (!validEmail(email)) { alertBox($("authAlert"), "error", "Enter a valid email address."); return $("email").focus(); }
+      if (password.length < 6) { alertBox($("authAlert"), "error", mode === "login" ? "Enter your password." : "Password must be at least 6 characters."); return $("password").focus(); }
 
-      setLoading(true);
+      alertBox($("authAlert"));
+      busy($("submitBtn"), true, mode === "login" ? "Logging in…" : "Creating account…");
       try {
-        let res;
-        if (mode === "signup") {
-          res = await sb.auth.signUp({ email, password });
-        } else {
-          res = await sb.auth.signInWithPassword({ email, password });
+        const res = mode === "signup"
+          ? await sb.auth.signUp({ email, password })
+          : await sb.auth.signInWithPassword({ email, password });
+
+        if (res.error) {
+          alertBox($("authAlert"), "error", friendly(res.error));
+          $("password").select();
+          return;
         }
-        if (res.error) return setStatus(res.error.message, true);
-        setStatus(mode === "signup" ? "Account created. Check email if confirmation is required." : "Logged in!");
-        await refreshUser();
-        const params = new URLSearchParams(window.location.search);
-        const next = params.get("next");
-        if (next) window.location.href = next;
+        // Signup with email confirmation turned on returns no session.
+        if (mode === "signup" && !res.data.session) {
+          setMode("login", true);
+          alertBox($("authAlert"), "info", `Almost done. We sent a confirmation link to <b>${esc(email)}</b>. Click it, then log in here.`);
+          return;
+        }
+        succeed(mode === "signup" ? "Account created" : "Welcome back", email);
+      } catch (err) {
+        alertBox($("authAlert"), "error", friendly(err));
       } finally {
-        setLoading(false);
+        busy($("submitBtn"), false);
       }
+    });
+
+    function succeed(title, email) {
+      $("successTitle").textContent = title;
+      $("successSub").innerHTML = `Signed in as <b class="text-white">${esc(email)}</b>. Taking you to ${nextLabel}…`;
+      show("viewSuccess");
+      const bar = $("progressBar");
+      bar.style.transition = "none"; bar.style.width = "0%";
+      requestAnimationFrame(() => { bar.style.transition = "width 1.4s ease"; bar.style.width = "100%"; });
+      setTimeout(() => { window.location.href = nextUrl; }, 1500);
+    }
+
+    // ---------- forgot password ----------
+    function openForgot() {
+      $("forgotEmail").value = $("email").value.trim();
+      alertBox($("forgotAlert"));
+      show("viewForgot", $("forgotEmail"));
+    }
+    $("forgotBtn").onclick = openForgot;
+    document.querySelectorAll(".back").forEach(b => b.onclick = () => {
+      if ($("forgotEmail").value) $("email").value = $("forgotEmail").value;
+      setMode("login", true);
+    });
+
+    let lastSentTo = "";
+    async function sendReset(email) {
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + "/reset-password.html",
+      });
+      return error;
+    }
+
+    $("forgotForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("forgotEmail").value.trim();
+      if (!validEmail(email)) { alertBox($("forgotAlert"), "error", "Enter a valid email address."); return $("forgotEmail").focus(); }
+      busy($("forgotSubmit"), true, "Sending…");
+      const error = await sendReset(email);
+      busy($("forgotSubmit"), false);
+      if (error) return alertBox($("forgotAlert"), "error", friendly(error));
+      lastSentTo = email;
+      $("sentTo").textContent = email;
+      show("viewForgotSent");
+      startResendCooldown();
+    });
+
+    let cooldownTimer;
+    function startResendCooldown(seconds = 60) {
+      const b = $("resendBtn");
+      clearInterval(cooldownTimer);
+      b.disabled = true;
+      let left = seconds;
+      b.textContent = `Resend link in ${left}s`;
+      cooldownTimer = setInterval(() => {
+        left--;
+        if (left <= 0) { clearInterval(cooldownTimer); b.disabled = false; b.textContent = "Resend link"; }
+        else b.textContent = `Resend link in ${left}s`;
+      }, 1000);
+    }
+    $("resendBtn").onclick = async () => {
+      $("resendBtn").disabled = true;
+      $("resendBtn").textContent = "Sending…";
+      const error = await sendReset(lastSentTo);
+      if (error) { $("resendBtn").disabled = false; $("resendBtn").textContent = "Couldn't send. Try again"; return; }
+      startResendCooldown();
     };
 
-    $("forgotBtn").onclick = async () => {
-      const email = $("email").value.trim();
-      if (!email) {
-        $("email").focus();
-        return setStatus("Enter your email above, then click Forgot password again.", true);
-      }
-      $("forgotBtn").disabled = true;
-      try {
-        const { error } = await sb.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + "/reset-password.html",
-        });
-        if (error) return setStatus(error.message, true);
-        setStatus(`If an account exists for ${email}, a reset link is on its way. Check your inbox (and spam).`);
-      } finally {
-        $("forgotBtn").disabled = false;
-      }
-    };
-
+    // ---------- already signed in ----------
     $("logoutBtn").onclick = async () => {
+      $("logoutBtn").disabled = true;
+      $("logoutBtn").textContent = "Logging out…";
       await sb.auth.signOut();
-      setStatus("Logged out.");
-      refreshUser();
+      $("logoutBtn").disabled = false;
+      $("logoutBtn").textContent = "Log out";
+      $("email").value = "";
+      setMode("login");
+      alertBox($("authAlert"), "success", "You've been logged out.");
     };
 
-    refreshUser();
+    (async () => {
+      const { data } = await sb.auth.getSession();
+      if (data.session) {
+        $("signedInEmail").textContent = data.session.user.email;
+        show("viewSignedIn");
+      } else {
+        setMode(params.get("mode") === "signup" ? "signup" : "login");
+        if (params.get("next")) alertBox($("authAlert"), "info", "Log in or create a free account to continue.");
+      }
+    })();
 
     // --- Floating tickers
     const tickers = [
