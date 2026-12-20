@@ -163,6 +163,25 @@ function heroSvg(a) {
   for (let y = 0; y <= H; y += 60) grid.push(`<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`);
 
   let chart = "";
+  // Timeline variant: `timeline:` items "Date | Label | done" (third field optional; "now" highlights)
+  const tl = (a.timeline || []).map((s) => {
+    const [date, label, state] = s.split("|").map((x) => x.trim());
+    return { date, label, state: state || "" };
+  });
+  if (tl.length) {
+    const left = 620, top = 120, rowH = Math.min(78, 440 / tl.length);
+    chart += `<text x="${left}" y="${top - 34}" class="cap">${esc(a.chart_title || "")}</text>`;
+    chart += `<line x1="${left + 8}" y1="${top + 10}" x2="${left + 8}" y2="${top + (tl.length - 1) * rowH + 10}" stroke="#374151" stroke-width="3"/>`;
+    tl.forEach((d, k) => {
+      const y = top + k * rowH + 10;
+      const hot = d.state === "now";
+      const done = d.state === "done";
+      const col = hot ? "#FBBF24" : done ? accent : "#6B7280";
+      chart += `<circle cx="${left + 8}" cy="${y}" r="${hot ? 11 : 8}" fill="${done || hot ? col : "#0B1220"}" stroke="${col}" stroke-width="3"/>`;
+      chart += `<text x="${left + 36}" y="${y - 4}" class="val" fill="${col}">${esc(d.date)}</text>`;
+      chart += `<text x="${left + 36}" y="${y + 22}" class="note" style="font-size:17px;fill:#D1D5DB">${esc(d.label)}</text>`;
+    });
+  }
   if (items.length) {
     const max = Math.max(...items.map((d) => Math.abs(d.val)), 1);
     const left = 600, right = 1130, top = 120, rowH = Math.min(62, 400 / items.length);
@@ -182,8 +201,8 @@ function heroSvg(a) {
   }
 
   const statBlock = a.hero_stat
-    ? `<text x="60" y="${items.length ? 330 : 360}" class="stat" fill="${a.hero_stat.trim().startsWith("-") ? "#F87171" : accent}">${esc(a.hero_stat)}</text>
-       <text x="64" y="${items.length ? 380 : 410}" class="statlbl">${esc(a.hero_stat_label || "")}</text>`
+    ? `<text x="60" y="${(items.length || tl.length) ? 330 : 360}" class="stat" fill="${a.hero_stat.trim().startsWith("-") ? "#F87171" : accent}">${esc(a.hero_stat)}</text>
+       <text x="64" y="${(items.length || tl.length) ? 380 : 410}" class="statlbl">${esc(a.hero_stat_label || "")}</text>`
     : "";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(a.title)}">
