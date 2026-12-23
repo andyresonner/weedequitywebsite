@@ -133,7 +133,7 @@ That matters because, as WeedPress has reported, the DEA's public list of medica
 
 There are signs of movement. The Justice Department has said the DEA registered more than 900 dispensaries across seven states, including Florida, according to Marijuana Moment. That is a good sign for medical-only markets. It says nothing yet about dual-market states.
 
-:::signup The 280E fight moves fast. Get it every Monday.
+:::signup The 280E fight moves fast. Hear it first.
 :::
 
 Watch for clarifying guidance, or for the issue to come up in the comments due **March 1, 2027** (docket IRS-2026-0760).

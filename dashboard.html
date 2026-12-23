@@ -136,8 +136,8 @@
           <div><div class="font-semibold" id="accEmail">—</div><div class="text-xs text-[#9AA8BF] mt-0.5" id="accSince">—</div><span class="chip g mt-2">Free member</span></div>
         </div>
         <div>
-          <div class="eyebrow mb-2">WEQ Weekly</div>
-          <p class="text-sm text-[#9AA8BF] mb-3">The Monday briefing: what moved, what's next, and the one chart that matters.</p>
+          <div class="eyebrow mb-2">The letter</div>
+          <p class="text-sm text-[#9AA8BF] mb-3">What the filings say, before it's a headline. The first letter hasn't gone out yet.</p>
           <button id="subBtn" class="btn-o"><i class="fa-regular fa-envelope mr-1.5"></i>Send it to my inbox</button>
         </div>
         <div>
@@ -188,7 +188,7 @@
     const { error } = await sb.from("newsletter_subscribers").insert({ email: user.email, source: "terminal", page: "/dashboard.html" });
     if (error && error.code !== "23505") return toast("Couldn't subscribe. Try again in a minute.");
     $("#subBtn").innerHTML = '<i class="fa-solid fa-check mr-1.5"></i>You\'re on the list'; $("#subBtn").disabled = true;
-    toast(error ? "You're already subscribed." : "Subscribed. See you Monday.");
+    toast(error ? "You're already subscribed." : "You're in. We'll write when it's worth opening.");
   };
   document.querySelectorAll("[data-signout]").forEach((b) => b.onclick = async () => { await sb.auth.signOut(); location.href = "/index.html"; });
 

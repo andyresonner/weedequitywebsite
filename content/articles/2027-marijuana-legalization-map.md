@@ -135,7 +135,7 @@ The incoming Assembly speaker wants to legalize, and Crowley is pitching cannabi
 
 For investors, Wisconsin is different from Pennsylvania. No public operator has a license there, so the upside depends on how licenses are handed out. Expect the fight to be over social-equity rules and license caps. Sales would likely start in 2028 at the earliest.
 
-:::signup Know which state moves first. Free, every Monday.
+:::signup Know which state moves first.
 :::
 
 ## The long shots

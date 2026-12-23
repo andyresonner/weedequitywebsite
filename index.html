@@ -50,6 +50,8 @@
             box-shadow: 0 0 5px var(--accent-green), 0 0 15px var(--accent-green), 0 0 30px var(--accent-purple);
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/invite.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 </head>
 <body class="antialiased">
 
@@ -216,19 +218,28 @@
             </div>
         </section>
 
-        <!-- Subscription CTA -->
-        <section id="subscribe" class="py-24 bg-gray-900">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="font-display text-4xl md:text-5xl font-bold">BECOME AN INSIDER.</h2>
-                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Join a community of serious investors. Get the WEQ Weekly every Monday: the cannabis stock briefing that reads the filings so you don't have to. Free.</p>
-                <form data-subscribe data-source="home" class="mt-8 max-w-lg mx-auto flex flex-col sm:flex-row gap-4" novalidate>
-                    <input type="email" name="email" aria-label="Email address" placeholder="you@email.com" class="w-full px-4 py-3 rounded-md bg-gray-800 border-color focus:ring-2 focus:ring-emerald-500 focus:outline-none text-white" required>
-                    <button type="submit" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-3 px-8 rounded-md transition-colors whitespace-nowrap">
-                        Subscribe Me!
-                    </button>
-                </form>
-            </div>
-        </section>
+        <!-- The invitation (email signup) -->
+<section id="subscribe" class="invite" data-invite>
+    <div class="invite-art" aria-hidden="true"><img src="/images/invite/sealed.jpg" alt="" loading="lazy"><img class="is-open" src="/images/invite/open.jpg" alt="" loading="lazy"></div>
+    <div class="invite-body"><div class="invite-copy">
+        <div class="invite-out">
+            <h2>Somebody always knows <em>first.</em></h2>
+            <p class="invite-lede">The filing nobody read. The tax rule that quietly picks the winners. The cannabis stock story before it's a headline. Tell us where to slip the envelope.</p>
+            <form data-subscribe data-source="home" class="invite-form" novalidate>
+                <input type="email" name="email" aria-label="Email address" placeholder="your email" autocomplete="email" required>
+                <button type="submit">Break the seal</button>
+            </form>
+            <p class="signup-msg" role="status"></p>
+            <p class="invite-fine">Free. The first letter hasn't gone out yet, so you'd be here from the beginning.</p>
+        </div>
+        <div class="invite-in">
+            <h2 data-in-title tabindex="-1" style="outline:none">You're in. Keep it <em>between us.</em></h2>
+            <p class="invite-lede" data-in-text>We'll write when it's worth opening.</p>
+            <small>Until then, start here</small>
+            <a href="/intel/irs-280e-split-schedule.html">The IRS just drew the line on who escapes 280E</a>
+        </div>
+    </div></div>
+</section>
 
     </main>
     

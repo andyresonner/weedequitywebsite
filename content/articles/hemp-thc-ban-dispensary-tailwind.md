@@ -143,7 +143,7 @@ A Georgia buyer who loses a hemp seltzer doesn't get a dispensary.
 
 **3. Enforcement is thin.** The DEA says the change "does not establish a separate inspection or enforcement framework." We found no federal enforcement actions in the first week. In practice, enforcement depends on the states. Florida is issuing stop-sale orders. Minnesota says its THC drinks are still legal under state law.
 
-:::signup Hemp, rescheduling, 280E: one email every Monday.
+:::signup Hemp, rescheduling, 280E. One envelope.
 :::
 
 ## What we're watching

@@ -111,7 +111,7 @@ function mediaBlock(name, args, inner) {
   if (name === "meme") {
     return `<figure class="fig fig-meme"><div class="meme"><img src="${args.trim()}" alt="${esc(o.alt || "")}" loading="lazy">${o.top ? `<span class="meme-t">${esc(o.top)}</span>` : ""}${o.bottom ? `<span class="meme-b">${esc(o.bottom)}</span>` : ""}</div>${o.caption ? `<figcaption>${inline(o.caption)}</figcaption>` : ""}</figure>`;
   }
-  if (name === "signup") return signupBox(args || "Get the WEQ Weekly");
+  if (name === "signup") return signupBox(args || "Somebody always knows first.");
   if (name === "pull") {
     const side = /right/.test(args) ? "right" : "left";
     const text = inner.filter((l) => l.trim() && !/^cite:/i.test(l.trim())).join(" ").trim();
@@ -141,14 +141,16 @@ function mediaBlock(name, args, inner) {
 }
 function signupBox(headline, source = "article") {
   return `<div class="signup" id="weekly">
-  <div class="signup-kicker">Free · Every Monday</div>
-  <h3>${esc(headline)}</h3>
-  <p>The cannabis stock briefing that reads the filings so you don't have to. Five minutes, zero fluff, unsubscribe anytime.</p>
-  <form data-subscribe data-source="${source}" class="signup-form" novalidate>
-    <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
-    <button type="submit">Subscribe</button>
-  </form>
-  <p class="signup-msg" role="status"></p>
+  <div class="signup-text">
+    <h3>${esc(headline)}</h3>
+    <p>What the filings say, before it's a headline. Free, and the first letter hasn't gone out yet.</p>
+    <form data-subscribe data-source="${source}" class="invite-form" novalidate>
+      <input type="email" name="email" placeholder="your email" autocomplete="email" required aria-label="Email address">
+      <button type="submit">Break the seal</button>
+    </form>
+    <p class="signup-msg" role="status"></p>
+  </div>
+  <div class="signup-pic" aria-hidden="true"><img src="/images/invite/sealed-sq.jpg" alt="" loading="lazy"><img class="is-open" src="/images/invite/open-sq.jpg" alt="" loading="lazy"></div>
 </div>`;
 }
 
@@ -381,6 +383,7 @@ const HEAD = ({ title, description, url, image, type = "website", extra = "" }) 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&family=Anton&family=Caveat:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/intel.css">
+    <link rel="stylesheet" href="/assets/css/invite.css">
     ${extra}
 </head>`;
 
@@ -626,7 +629,7 @@ ${articles.map((a) => `<item><title>${esc(a.title)}</title><link>${SITE}${a.href
   fs.writeFileSync(path.join(ROOT, "feed.xml"), rss);
 
   // Sitemap
-  const pages = ["", "market-intel.html", "weq.html", "report-rescheduling.html", "report-ancillary.html", "article-florida.html"];
+  const pages = ["", "market-intel.html", "weq.html", "join.html", "report-rescheduling.html", "report-ancillary.html", "article-florida.html"];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join("\n")}
