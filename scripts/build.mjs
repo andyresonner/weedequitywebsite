@@ -385,6 +385,7 @@ const HEAD = ({ title, description, url, image, type = "website", extra = "" }) 
     <link rel="stylesheet" href="/assets/css/intel.css">
     <link rel="stylesheet" href="/assets/css/invite.css">
     ${extra}
+    <script defer src="/assets/js/analytics.js"></script>
 </head>`;
 
 // ---------------------------------------------------------------- article page

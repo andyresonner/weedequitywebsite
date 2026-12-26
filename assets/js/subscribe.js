@@ -2,6 +2,8 @@
 (function () {
   const sb = window.WE?.sb;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // e.g. "join | tiktok": which form, then where the visit came from (set by analytics.js)
+  const via = () => { try { const v = sessionStorage.getItem("weq_via"); return v ? " | " + v : ""; } catch (_) { return ""; } };
   const valid = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 
   // Gold dust. A few motes at rest; a burst from the envelope when the seal breaks.
@@ -55,7 +57,7 @@
       btn.disabled = true; btn.textContent = "Opening…";
       try {
         if (!sb) throw new Error("offline");
-        const { error } = await sb.from("newsletter_subscribers").insert({ email, source: form.dataset.source || "site", page: location.pathname.slice(0, 200) });
+        const { error } = await sb.from("newsletter_subscribers").insert({ email, source: (form.dataset.source || "site") + via(), page: location.pathname.slice(0, 200) });
         const again = error?.code === "23505";
         if (error && !again) throw error;
         if (invite) {
