@@ -346,13 +346,15 @@ const FOOTER = `
                         <li><a href="/market-intel.html" class="text-gray-400 hover:text-white">Market Intel</a></li>
                         <li><a href="/index.html#research" class="text-gray-400 hover:text-white">Deep Dives</a></li>
                         <li><a href="/weq.html" class="text-gray-400 hover:text-white">WEQ20 Index</a></li>
+                        <li><a href="/about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="/privacy.html" class="text-gray-400 hover:text-white">Privacy</a></li>
                         <li><a href="/feed.xml" class="text-gray-400 hover:text-white">RSS</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Reach Us</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><i class="fas fa-envelope mr-2"></i> intel@weedequity.com</li>
+                        <li><i class="fas fa-envelope mr-2"></i> hi@weedequity.com</li>
                     </ul>
                 </div>
             </div>
@@ -541,6 +543,25 @@ ${FOOTER}
 `;
 }
 
+// ---------------------------------------------------------------- plain pages (content/pages/*.html)
+const PAGES = [
+  { slug: "about", title: "About | Weed Equity", description: "Weed Equity is independent research on cannabis stocks, policy and capital markets. Who we are, how we work and how to reach us.", image: `${SITE}/intel/media/map/hero.jpg` },
+  { slug: "privacy", title: "Privacy Policy | Weed Equity", description: "What weedequity.com collects, why, who handles it, how ads and cookies work here, and how to have your data deleted." },
+];
+const plainPage = (p) => `${HEAD({ ...p, url: `${SITE}/${p.slug}.html` })}
+<body class="antialiased">
+${NAV()}
+    <main>
+${fs.readFileSync(path.join(ROOT, "content/pages", `${p.slug}.html`), "utf8").trim()}
+    </main>
+${FOOTER}
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/assets/js/supabaseClient.js"></script>
+    <script src="/assets/js/authNav.js"></script>
+</body>
+</html>
+`;
+
 // ---------------------------------------------------------------- cards
 const card = (a, { big = false } = {}) => `
                     <div class="bg-gray-900 rounded-lg overflow-hidden article-card border border-gray-800 hover:border-emerald-500/60 transition-colors" data-category="${esc((a.category || "").toLowerCase())}">
@@ -630,8 +651,10 @@ ${articles.map((a) => `<item><title>${esc(a.title)}</title><link>${SITE}${a.href
 `;
   fs.writeFileSync(path.join(ROOT, "feed.xml"), rss);
 
+  for (const p of PAGES) fs.writeFileSync(path.join(ROOT, `${p.slug}.html`), plainPage(p));
+
   // Sitemap
-  const pages = ["", "market-intel.html", "weq.html", "join.html", "report-rescheduling.html", "report-ancillary.html", "article-florida.html"];
+  const pages = ["", "market-intel.html", "weq.html", "join.html", "about.html", "privacy.html", "report-rescheduling.html", "report-ancillary.html", "article-florida.html"];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join("\n")}

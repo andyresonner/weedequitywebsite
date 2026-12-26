@@ -61,7 +61,7 @@
   <a href="/weq.html" role="menuitem"><i class="fas fa-chart-line"></i>WEQ20 Index</a>
   <hr>
   <a href="/dashboard.html#account" role="menuitem"><i class="fas fa-user-gear"></i>Account settings</a>
-  <a href="mailto:intel@weedequity.com?subject=Help" role="menuitem"><i class="fas fa-life-ring"></i>Help &amp; support</a>
+  <a href="mailto:hi@weedequity.com?subject=Help" role="menuitem"><i class="fas fa-life-ring"></i>Help &amp; support</a>
   <hr>
   <button type="button" class="out" role="menuitem" data-signout><i class="fas fa-arrow-right-from-bracket"></i>Log out</button>
 </div>`;
