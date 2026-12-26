@@ -386,6 +386,7 @@ const HEAD = ({ title, description, url, image, type = "website", extra = "" }) 
     <link rel="stylesheet" href="/assets/css/invite.css">
     ${extra}
     <script defer src="/assets/js/analytics.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7843425746194989" crossorigin="anonymous"></script>
 </head>`;
 
 // ---------------------------------------------------------------- article page
