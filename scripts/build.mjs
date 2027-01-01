@@ -548,7 +548,9 @@ const PAGES = [
   { slug: "about", title: "About | Weed Equity", description: "Weed Equity is independent research on cannabis stocks, policy and capital markets. Who we are, how we work and how to reach us.", image: `${SITE}/intel/media/map/hero.jpg` },
   { slug: "privacy", title: "Privacy Policy | Weed Equity", description: "What weedequity.com collects, why, who handles it, how ads and cookies work here, and how to have your data deleted." },
 ];
-const plainPage = (p) => `${HEAD({ ...p, url: `${SITE}/${p.slug}.html` })}
+// Google: a privacy policy page linked from the consent message must not carry ad code.
+const noAds = (html) => html.replace(/^.*adsbygoogle\.js.*\n/m, "");
+const plainPage = (p) => `${(p.slug === "privacy" ? noAds : (h) => h)(HEAD({ ...p, url: `${SITE}/${p.slug}.html` }))}
 <body class="antialiased">
 ${NAV()}
     <main>
